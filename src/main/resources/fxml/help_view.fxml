@@ -1,0 +1,168 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.geometry.Insets?>
+
+<ScrollPane xmlns:fx="http://javafx.com/fxml/1"
+            fitToWidth="true" 
+            style="-fx-background: transparent; -fx-background-color: transparent;">
+    
+    <VBox spacing="30" style="-fx-background-color: #F8FAFC;">
+        <padding><Insets top="40" right="40" bottom="40" left="40"/></padding>
+        
+        <!-- ============= PAGE HEADER ============= -->
+        <VBox spacing="10">
+            <Label text="Bantuan &amp; Panduan" style="-fx-font-size: 28; -fx-font-weight: bold; -fx-text-fill: #1E293B;" />
+            <Label text="Temukan jawaban atas pertanyaan umum tentang aplikasi Shield Health" style="-fx-font-size: 12; -fx-text-fill: #64748B;" />
+        </VBox>
+        
+        <!-- ============= SEARCH BOX ============= -->
+        <VBox styleClass="card" spacing="15">
+            <padding><Insets top="20" right="20" bottom="20" left="20"/></padding>
+            
+            <Label text="Cari Bantuan" style="-fx-font-size: 13; -fx-font-weight: bold; -fx-text-fill: #1E293B;" />
+            <TextField promptText="Ketik pertanyaan atau kata kunci..." 
+                      style="-fx-padding: 12 15; -fx-font-size: 13; -fx-border-color: #E2E8F0; -fx-border-radius: 8; -fx-background-radius: 8;" />
+        </VBox>
+        
+        <!-- ============= FAQ SECTION ============= -->
+        <VBox spacing="15">
+            <Label text="Pertanyaan yang Sering Diajukan (FAQ)" style="-fx-font-size: 16; -fx-font-weight: bold; -fx-text-fill: #1E293B;" />
+            
+            <!-- FAQ Item 1 -->
+            <VBox styleClass="card">
+                <padding><Insets top="20" right="20" bottom="20" left="20"/></padding>
+                <Accordion>
+                    <TitledPane text="Bagaimana cara melakukan booking appointment?" expanded="true">
+                        <VBox>
+                            <Label wrapText="true" text="1. Klik menu 'Booking Dokter' di sidebar&#10;2. Pilih dokter, tanggal, dan jam yang tersedia&#10;3. Isi keluhan kesehatan Anda&#10;4. Klik 'Konfirmasi Booking'&#10;5. Anda akan mendapatkan nomor antrean otomatis" />
+                        </VBox>
+                    </TitledPane>
+                    
+                    <TitledPane text="Bagaimana cara membayar tagihan?">
+                        <VBox>
+                            <Label wrapText="true" text="1. Buka menu 'Pembayaran'&#10;2. Lihat daftar tagihan yang belum dibayar&#10;3. Pilih tagihan dan klik 'Bayar Sekarang'&#10;4. Pilih metode pembayaran (Transfer Bank/E-wallet)&#10;5. Ikuti instruksi pembayaran&#10;6. Konfirmasi setelah pembayaran selesai" />
+                        </VBox>
+                    </TitledPane>
+                    
+                    <TitledPane text="Bagaimana cara melihat riwayat diagnosis?">
+                        <VBox>
+                            <Label wrapText="true" text="1. Pilih menu 'Diagnosa' di sidebar&#10;2. Sistem akan menampilkan semua appointment yang sudah selesai&#10;3. Klik appointment untuk melihat detail diagnosis dari dokter" />
+                        </VBox>
+                    </TitledPane>
+                    
+                    <TitledPane text="Bagaimana cara mengedit profil saya?">
+                        <VBox>
+                            <Label wrapText="true" text="1. Buka menu 'Profil Saya'&#10;2. Klik tombol 'Edit Profil' untuk mengaktifkan mode edit&#10;3. Ubah informasi yang diperlukan&#10;4. Klik 'Edit Profil' untuk menyimpan perubahan" />
+                        </VBox>
+                    </TitledPane>
+                    
+                    <TitledPane text="Bagaimana sistem nomor antrean bekerja?">
+                        <VBox>
+                            <Label wrapText="true" text="Sistem menggunakan nomor antrean format A-01, A-02, dst yang diperbarui setiap hari. Setiap jam 00:00, nomor antrean direset ke A-01. Estimasi waktu konsultasi dihitung dari jam 08:00 dengan interval 15 menit per pasien." />
+                        </VBox>
+                    </TitledPane>
+                </Accordion>
+            </VBox>
+        </VBox>
+        
+        <!-- ============= GETTING STARTED ============= -->
+        <VBox spacing="15">
+            <Label text="Panduan Memulai" style="-fx-font-size: 16; -fx-font-weight: bold; -fx-text-fill: #1E293B;" />
+            
+            <!-- Step 1 -->
+            <VBox styleClass="card" spacing="15">
+                <padding><Insets top="20" right="20" bottom="20" left="20"/></padding>
+                
+                <HBox spacing="15">
+                    <VBox alignment="TOP_CENTER" style="-fx-background-color: #ECFDF5; -fx-padding: 15; -fx-border-radius: 50;" prefWidth="50" prefHeight="50">
+                        <Label text="1" style="-fx-font-size: 20; -fx-font-weight: bold; -fx-text-fill: #10B981;" />
+                    </VBox>
+                    <VBox spacing="8">
+                        <Label text="Lengkapi Profil Anda" style="-fx-font-size: 14; -fx-font-weight: bold; -fx-text-fill: #1E293B;" />
+                        <Label wrapText="true" text="Awalnya, luangkan waktu untuk melengkapi profil kesehatan Anda. Informasi ini membantu dokter memberikan layanan terbaik." 
+                               style="-fx-text-fill: #64748B;" />
+                    </VBox>
+                </HBox>
+            </VBox>
+            
+            <!-- Step 2 -->
+            <VBox styleClass="card" spacing="15">
+                <padding><Insets top="20" right="20" bottom="20" left="20"/></padding>
+                
+                <HBox spacing="15">
+                    <VBox alignment="TOP_CENTER" style="-fx-background-color: #E0E7FF; -fx-padding: 15; -fx-border-radius: 50;" prefWidth="50" prefHeight="50">
+                        <Label text="2" style="-fx-font-size: 20; -fx-font-weight: bold; -fx-text-fill: #3B82F6;" />
+                    </VBox>
+                    <VBox spacing="8">
+                        <Label text="Booking Appointment" style="-fx-font-size: 14; -fx-font-weight: bold; -fx-text-fill: #1E293B;" />
+                        <Label wrapText="true" text="Pilih dokter spesialis yang sesuai dengan keluhan Anda, pilih tanggal/jam yang tersedia, dan lakukan booking." 
+                               style="-fx-text-fill: #64748B;" />
+                    </VBox>
+                </HBox>
+            </VBox>
+            
+            <!-- Step 3 -->
+            <VBox styleClass="card" spacing="15">
+                <padding><Insets top="20" right="20" bottom="20" left="20"/></padding>
+                
+                <HBox spacing="15">
+                    <VBox alignment="TOP_CENTER" style="-fx-background-color: #FEF3C7; -fx-padding: 15; -fx-border-radius: 50;" prefWidth="50" prefHeight="50">
+                        <Label text="3" style="-fx-font-size: 20; -fx-font-weight: bold; -fx-text-fill: #F59E0B;" />
+                    </VBox>
+                    <VBox spacing="8">
+                        <Label text="Kelola Pembayaran" style="-fx-font-size: 14; -fx-font-weight: bold; -fx-text-fill: #1E293B;" />
+                        <Label wrapText="true" text="Setelah konsultasi, lakukan pembayaran melalui menu Pembayaran dengan berbagai pilihan metode." 
+                               style="-fx-text-fill: #64748B;" />
+                    </VBox>
+                </HBox>
+            </VBox>
+        </VBox>
+        
+        <!-- ============= CONTACT SUPPORT ============= -->
+        <VBox styleClass="card" spacing="20">
+            <padding><Insets top="25" right="25" bottom="25" left="25"/></padding>
+            
+            <Label text="Hubungi Dukungan" style="-fx-font-size: 14; -fx-font-weight: bold; -fx-text-fill: #1E293B;" />
+            <Label text="Tidak menemukan jawaban yang Anda cari? Hubungi tim dukungan kami:" 
+                   style="-fx-font-size: 12; -fx-text-fill: #64748B;" wrapText="true" />
+            
+            <VBox spacing="10">
+                <HBox spacing="10">
+                    <Label text="📧 Email:" style="-fx-font-size: 12; -fx-font-weight: bold;" />
+                    <Hyperlink text="support@shieldhealth.com" style="-fx-font-size: 12;" />
+                </HBox>
+                
+                <HBox spacing="10">
+                    <Label text="📞 Telepon:" style="-fx-font-size: 12; -fx-font-weight: bold;" />
+                    <Label text="+62 (0) 8XX-XXXX-XXXX" style="-fx-font-size: 12;" />
+                </HBox>
+                
+                <HBox spacing="10">
+                    <Label text="💬 WhatsApp:" style="-fx-font-size: 12; -fx-font-weight: bold;" />
+                    <Hyperlink text="+62 8XX-XXXX-XXXX" style="-fx-font-size: 12;" />
+                </HBox>
+                
+                <HBox spacing="10">
+                    <Label text="⏰ Jam Operasional:" style="-fx-font-size: 12; -fx-font-weight: bold;" />
+                    <Label text="Senin - Jumat, 08:00 - 17:00 WIB" style="-fx-font-size: 12;" />
+                </HBox>
+            </VBox>
+        </VBox>
+        
+        <!-- ============= RESOURCES ============= -->
+        <VBox styleClass="card" spacing="20">
+            <padding><Insets top="25" right="25" bottom="25" left="25"/></padding>
+            
+            <Label text="Sumber Daya Tambahan" style="-fx-font-size: 14; -fx-font-weight: bold; -fx-text-fill: #1E293B;" />
+            
+            <VBox spacing="10">
+                <Hyperlink text="📖 Panduan Lengkap Aplikasi" style="-fx-font-size: 12;" />
+                <Hyperlink text="🔒 Kebijakan Privasi" style="-fx-font-size: 12;" />
+                <Hyperlink text="⚖️ Syarat &amp; Ketentuan" style="-fx-font-size: 12;" />
+                <Hyperlink text="🐛 Laporkan Bug/Masalah" style="-fx-font-size: 12;" />
+                <Hyperlink text="💡 Berikan Saran &amp; Feedback" style="-fx-font-size: 12;" />
+            </VBox>
+        </VBox>
+    </VBox>
+</ScrollPane>

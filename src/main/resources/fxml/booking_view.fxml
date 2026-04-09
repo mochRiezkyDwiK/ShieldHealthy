@@ -1,0 +1,71 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.text.*?>
+<?import javafx.geometry.Insets?>
+
+<VBox spacing="20" style="-fx-background-color: transparent;" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.healthy.healthy.controller.BookingController">
+    <padding><Insets top="10" right="10" bottom="10" left="10"/></padding>
+    
+    <Text text="📅 Booking Dokter" style="-fx-font-size: 24; -fx-font-weight: bold; -fx-fill: #1E293B;" />
+    
+    <!-- Form Booking -->
+    <VBox spacing="20" style="-fx-background-color: white; -fx-padding: 30; -fx-background-radius: 15; -fx-effect: dropshadow(three-pass-box, rgba(0,0,0,0.05), 10, 0, 0, 5);">
+        
+        <VBox spacing="8">
+            <Label text="Pilih Layanan / Spesialis" style="-fx-font-weight: bold;" />
+            <ComboBox fx:id="comboSpecialist" prefWidth="400" promptText="-- Pilih Spesialis --" />
+        </VBox>
+        
+        <VBox spacing="8">
+            <Label text="Pilih Dokter" style="-fx-font-weight: bold;" />
+            <ComboBox fx:id="comboDoctor" prefWidth="400" promptText="-- Pilih Dokter --" />
+        </VBox>
+        
+        <VBox spacing="8">
+            <Label text="Tanggal Kunjungan" style="-fx-font-weight: bold;" />
+            <DatePicker fx:id="datePicker" prefWidth="400" />
+        </VBox>
+        
+        <VBox spacing="8">
+            <Label text="Keluhan Singkat" style="-fx-font-weight: bold;" />
+            <TextArea fx:id="txtSymptoms" prefHeight="100" promptText="Jelaskan gejala yang Anda rasakan..." style="-fx-background-radius: 10;" />
+        </VBox>
+        
+        <Button fx:id="btnSubmitBooking" text="Konfirmasi &amp; Ambil Antrean" prefWidth="400" onAction="#handleSubmitBooking" style="-fx-background-color: #10B981; -fx-text-fill: white; -fx-font-weight: bold; -fx-padding: 12; -fx-background-radius: 10;" />
+    </VBox>
+    
+    <!-- Ticket / Struk Antrean (Awalnya Hidden, Tampil setelah booking berhasil) -->
+    <VBox fx:id="ticketArea" spacing="15" style="-fx-background-color: white; -fx-padding: 40; -fx-background-radius: 15; -fx-effect: dropshadow(three-pass-box, rgba(0,0,0,0.1), 15, 0, 0, 8); -fx-border-color: #10B981; -fx-border-width: 3; -fx-border-radius: 15;" visible="false">
+        
+        <Text text="✓ Booking Berhasil!" style="-fx-font-size: 20; -fx-font-weight: bold; -fx-fill: #10B981;" />
+        <Separator />
+        
+        <HBox spacing="20">
+            <VBox spacing="8" prefWidth="200">
+                <Label text="NOMOR ANTREAN" style="-fx-font-size: 10; -fx-text-fill: #64748B; -fx-font-weight: bold;" />
+                <Label fx:id="lblQueueNumber" text="A-00" style="-fx-font-size: 32; -fx-font-weight: bold; -fx-text-fill: #10B981;" />
+            </VBox>
+            
+            <Separator orientation="VERTICAL" />
+            
+            <VBox spacing="8" VBox.vgrow="ALWAYS">
+                <Label text="INFORMASI DOKTER" style="-fx-font-size: 10; -fx-text-fill: #64748B; -fx-font-weight: bold;" />
+                <Label fx:id="lblDoctorInfo" text="Dr. Budi Santoso" style="-fx-font-size: 14; -fx-font-weight: bold;" />
+            </VBox>
+        </HBox>
+        
+        <Separator />
+        
+        <VBox spacing="8">
+            <Label text="ESTIMASI WAKTU KONSULTASI" style="-fx-font-size: 10; -fx-text-fill: #64748B; -fx-font-weight: bold;" />
+            <Label fx:id="lblEstimatedTime" text="Pukul 08:15 - 08:30 (Estimasi)" style="-fx-font-size: 12;" />
+        </VBox>
+        
+        <Separator />
+        
+        <Text text="Silakan tunggu panggilan di klinik. Nomor antrean akan dipanggil melalui sistem." style="-fx-font-size: 11; -fx-fill: #64748B;" />
+        
+        <Button text="Kembali ke Form" onAction="#handleBackToForm" prefWidth="200" style="-fx-background-color: #3B82F6; -fx-text-fill: white; -fx-padding: 10; -fx-background-radius: 8;" />
+    </VBox>
+</VBox>

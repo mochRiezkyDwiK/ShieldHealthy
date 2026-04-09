@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.text.*?>
+<?import javafx.scene.shape.*?>
+<?import javafx.geometry.Insets?>
+
+<VBox alignment="CENTER" spacing="15" prefHeight="450.0" prefWidth="650.0" 
+      style="-fx-background-color: white; -fx-background-radius: 30;" 
+      stylesheets="@../css/style.css"
+      xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="com.healthy.healthy.controller.SplashController">
+    
+    <padding><Insets top="30" right="30" bottom="30" left="30"/></padding>
+
+    <SVGPath content="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 18c-4.41 0-8-3.59-8-8s3.59-8 8-8 8 3.59 8 8-3.59 8-8 8zm-1-13h2v6h-2zm0 8h2v2h-2z" 
+             fill="#3B82F6" scaleX="3.5" scaleY="3.5" />
+    
+    <Region prefHeight="40" />
+
+    <HBox alignment="CENTER" spacing="10">
+        <Text text="SHIELD" style="-fx-font-size: 48; -fx-font-weight: bold; -fx-fill: #1E293B;" />
+        <Text text="HEALTH" style="-fx-font-size: 48; -fx-font-weight: bold; -fx-fill: #3B82F6;" />
+    </HBox>
+    
+    <ProgressBar fx:id="progressBar" prefWidth="400.0" progress="0.0" />
+    <Label fx:id="lblStatus" text="Initializing..." style="-fx-text-fill: #64748B;" />
+</VBox>

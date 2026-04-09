@@ -1,0 +1,145 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.geometry.Insets?>
+
+<ScrollPane xmlns:fx="http://javafx.com/fxml/1"
+            fitToWidth="true" 
+            style="-fx-background: transparent; -fx-background-color: transparent;">
+    
+    <VBox spacing="30" style="-fx-background-color: #F8FAFC;">
+        <padding><Insets top="40" right="40" bottom="40" left="40"/></padding>
+        
+        <!-- ============= PAGE HEADER ============= -->
+        <VBox spacing="10">
+            <Label text="Pengaturan" style="-fx-font-size: 28; -fx-font-weight: bold; -fx-text-fill: #1E293B;" />
+            <Label text="Kelola preferensi dan pengaturan aplikasi Anda" style="-fx-font-size: 12; -fx-text-fill: #64748B;" />
+        </VBox>
+        
+        <!-- ============= APPEARANCE SETTINGS ============= -->
+        <VBox styleClass="card" spacing="20">
+            <padding><Insets top="25" right="25" bottom="25" left="25"/></padding>
+            
+            <Label text="Tampilan" style="-fx-font-size: 14; -fx-font-weight: bold; -fx-text-fill: #1E293B;" />
+            
+            <VBox spacing="15">
+                <HBox spacing="15" alignment="CENTER_LEFT">
+                    <VBox spacing="5">
+                        <Label text="Mode Tema" style="-fx-font-size: 13; -fx-font-weight: bold; -fx-text-fill: #1E293B;" />
+                        <Label text="Pilih tema terang atau gelap" style="-fx-font-size: 11; -fx-text-fill: #64748B;" />
+                    </VBox>
+                    <Region HBox.hgrow="ALWAYS" />
+                    <ComboBox prefWidth="150" style="-fx-font-size: 12;" promptText="Terang" />
+                </HBox>
+                
+                <Separator />
+                
+                <HBox spacing="15" alignment="CENTER_LEFT">
+                    <VBox spacing="5">
+                        <Label text="Ukuran Font" style="-fx-font-size: 13; -fx-font-weight: bold; -fx-text-fill: #1E293B;" />
+                        <Label text="Sesuaikan ukuran teks aplikasi" style="-fx-font-size: 11; -fx-text-fill: #64748B;" />
+                    </VBox>
+                    <Region HBox.hgrow="ALWAYS" />
+                    <ComboBox prefWidth="150" style="-fx-font-size: 12;" promptText="Normal" />
+                </HBox>
+            </VBox>
+        </VBox>
+        
+        <!-- ============= NOTIFICATION SETTINGS ============= -->
+        <VBox styleClass="card" spacing="20">
+            <padding><Insets top="25" right="25" bottom="25" left="25"/></padding>
+            
+            <Label text="Notifikasi" style="-fx-font-size: 14; -fx-font-weight: bold; -fx-text-fill: #1E293B;" />
+            
+            <VBox spacing="12">
+                <HBox spacing="15" alignment="CENTER_LEFT">
+                    <VBox spacing="5">
+                        <Label text="Notifikasi Appointment" style="-fx-font-size: 13; -fx-font-weight: bold; -fx-text-fill: #1E293B;" />
+                        <Label text="Terima notifikasi jadwal appointment" style="-fx-font-size: 11; -fx-text-fill: #64748B;" />
+                    </VBox>
+                    <Region HBox.hgrow="ALWAYS" />
+                    <CheckBox selected="true" style="-fx-font-size: 12;" />
+                </HBox>
+                
+                <Separator />
+                
+                <HBox spacing="15" alignment="CENTER_LEFT">
+                    <VBox spacing="5">
+                        <Label text="Notifikasi Pembayaran" style="-fx-font-size: 13; -fx-font-weight: bold; -fx-text-fill: #1E293B;" />
+                        <Label text="Notifikasi untuk pembayaran yang tertunda" style="-fx-font-size: 11; -fx-text-fill: #64748B;" />
+                    </VBox>
+                    <Region HBox.hgrow="ALWAYS" />
+                    <CheckBox selected="true" style="-fx-font-size: 12;" />
+                </HBox>
+                
+                <Separator />
+                
+                <HBox spacing="15" alignment="CENTER_LEFT">
+                    <VBox spacing="5">
+                        <Label text="Notifikasi Email" style="-fx-font-size: 13; -fx-font-weight: bold; -fx-text-fill: #1E293B;" />
+                        <Label text="Terima update dan notifikasi via email" style="-fx-font-size: 11; -fx-text-fill: #64748B;" />
+                    </VBox>
+                    <Region HBox.hgrow="ALWAYS" />
+                    <CheckBox selected="false" style="-fx-font-size: 12;" />
+                </HBox>
+            </VBox>
+        </VBox>
+        
+        <!-- ============= PRIVACY SETTINGS ============= -->
+        <VBox styleClass="card" spacing="20">
+            <padding><Insets top="25" right="25" bottom="25" left="25"/></padding>
+            
+            <Label text="Privasi &amp; Data" style="-fx-font-size: 14; -fx-font-weight: bold; -fx-text-fill: #1E293B;" />
+            
+            <VBox spacing="12">
+                <HBox spacing="15" alignment="CENTER_LEFT">
+                    <VBox spacing="5">
+                        <Label text="Riwayat Pencarian" style="-fx-font-size: 13; -fx-font-weight: bold; -fx-text-fill: #1E293B;" />
+                        <Label text="Aplikasi menyimpan riwayat pencarian Anda" style="-fx-font-size: 11; -fx-text-fill: #64748B;" />
+                    </VBox>
+                    <Region HBox.hgrow="ALWAYS" />
+                    <Button text="🗑️ Hapus" style="-fx-padding: 8 15; -fx-font-size: 12; -fx-background-color: #F1F5F9; -fx-text-fill: #475569; -fx-border-color: #CBD5E1; -fx-border-width: 1; -fx-border-radius: 6; -fx-background-radius: 6;" />
+                </HBox>
+                
+                <Separator />
+                
+                <HBox spacing="15" alignment="CENTER_LEFT">
+                    <VBox spacing="5">
+                        <Label text="Cache Data" style="-fx-font-size: 13; -fx-font-weight: bold; -fx-text-fill: #1E293B;" />
+                        <Label text="Cache tersimpan: 2.5 MB" style="-fx-font-size: 11; -fx-text-fill: #64748B;" />
+                    </VBox>
+                    <Region HBox.hgrow="ALWAYS" />
+                    <Button text="🗑️ Bersihkan" style="-fx-padding: 8 15; -fx-font-size: 12; -fx-background-color: #F1F5F9; -fx-text-fill: #475569; -fx-border-color: #CBD5E1; -fx-border-width: 1; -fx-border-radius: 6; -fx-background-radius: 6;" />
+                </HBox>
+            </VBox>
+        </VBox>
+        
+        <!-- ============= ABOUT & VERSION ============= -->
+        <VBox styleClass="card" spacing="20">
+            <padding><Insets top="25" right="25" bottom="25" left="25"/></padding>
+            
+            <Label text="Tentang Aplikasi" style="-fx-font-size: 14; -fx-font-weight: bold; -fx-text-fill: #1E293B;" />
+            
+            <VBox spacing="12">
+                <HBox spacing="15" alignment="CENTER_LEFT">
+                    <Label text="Versi Aplikasi:" style="-fx-font-size: 13; -fx-font-weight: bold; -fx-text-fill: #1E293B;" />
+                    <Label text="1.0.0" style="-fx-font-size: 13; -fx-text-fill: #64748B;" />
+                </HBox>
+                
+                <HBox spacing="15" alignment="CENTER_LEFT">
+                    <Label text="Versi Database:" style="-fx-font-size: 13; -fx-font-weight: bold; -fx-text-fill: #1E293B;" />
+                    <Label text="2.0" style="-fx-font-size: 13; -fx-text-fill: #64748B;" />
+                </HBox>
+                
+                <HBox spacing="15" alignment="CENTER_LEFT">
+                    <Label text="Pembaruan Terakhir:" style="-fx-font-size: 13; -fx-font-weight: bold; -fx-text-fill: #1E293B;" />
+                    <Label text="8 April 2025" style="-fx-font-size: 13; -fx-text-fill: #64748B;" />
+                </HBox>
+                
+                <Separator />
+                
+                <Button text="🔄 Periksa Pembaruan" style="-fx-padding: 10 20; -fx-background-color: #3B82F6; -fx-text-fill: white; -fx-font-weight: bold; -fx-border-radius: 6; -fx-background-radius: 6;" />
+            </VBox>
+        </VBox>
+    </VBox>
+</ScrollPane>

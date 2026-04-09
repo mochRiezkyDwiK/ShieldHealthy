@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.text.*?>
+<?import javafx.geometry.Insets?>
+
+<VBox spacing="20" style="-fx-background-color: transparent;" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.healthy.healthy.controller.DiagnosisController">
+    <padding><Insets top="10" right="10" bottom="10" left="10"/></padding>
+    
+    <Text text="📋 Riwayat Diagnosa" style="-fx-font-size: 24; -fx-font-weight: bold; -fx-fill: #1E293B;" />
+    
+    <VBox spacing="10" style="-fx-background-color: white; -fx-padding: 20; -fx-background-radius: 15; -fx-effect: dropshadow(three-pass-box, rgba(0,0,0,0.05), 10, 0, 0, 5);">
+        <Label fx:id="lblStatus" text="Memuat data..." style="-fx-text-fill: #64748B; -fx-font-size: 12;" />
+        
+        <TableView fx:id="tableDiagnosis" VBox.vgrow="ALWAYS" prefHeight="400">
+            <columns>
+                <TableColumn fx:id="colTanggal" text="Tanggal" prefWidth="150" />
+                <TableColumn fx:id="colDokter" text="Nama Dokter" prefWidth="150" />
+                <TableColumn fx:id="colDiagnosa" text="Keluhan / Hasil Diagnosa" prefWidth="400" />
+                <TableColumn fx:id="colStatus" text="Status" prefWidth="100" />
+            </columns>
+        </TableView>
+    </VBox>
+</VBox>

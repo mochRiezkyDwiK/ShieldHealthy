@@ -1,0 +1,87 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.text.*?>
+<?import javafx.geometry.Insets?>
+
+<!-- Dashboard Main Content - Full responsive -->
+<VBox spacing="30" VBox.vgrow="ALWAYS" HBox.hgrow="ALWAYS">
+    <padding><Insets top="0" right="0" bottom="0" left="0"/></padding>
+    
+    <!-- Welcome Section -->
+    <VBox spacing="5">
+        <Text text="Selamat Datang Kembali! 👋" style="-fx-font-size: 28; -fx-font-weight: bold; -fx-fill: #1E293B;" />
+        <Text text="Senin, 8 April 2026" style="-fx-font-size: 14; -fx-fill: #64748B;" />
+    </VBox>
+    
+    <!-- Summary Cards Row -->
+    <HBox spacing="20" HBox.hgrow="ALWAYS">
+        <!-- Card 1: Booking Hari Ini -->
+        <VBox styleClass="card" HBox.hgrow="ALWAYS">
+            <padding><Insets top="20" right="20" bottom="20" left="20"/></padding>
+            <VBox spacing="10">
+                <Text text="📅 Booking Hari Ini" style="-fx-font-size: 12; -fx-fill: #64748B; -fx-font-weight: bold;" />
+                <Text text="2" style="-fx-font-size: 32; -fx-font-weight: bold; -fx-fill: #3B82F6;" />
+                <Text text="Menunggu konfirmasi" style="-fx-font-size: 11; -fx-fill: #94A3B8;" />
+            </VBox>
+        </VBox>
+        
+        <!-- Card 2: Total Appointment -->
+        <VBox styleClass="card" HBox.hgrow="ALWAYS">
+            <padding><Insets top="20" right="20" bottom="20" left="20"/></padding>
+            <VBox spacing="10">
+                <Text text="📋 Total Appointment" style="-fx-font-size: 12; -fx-fill: #64748B; -fx-font-weight: bold;" />
+                <Text text="8" style="-fx-font-size: 32; -fx-font-weight: bold; -fx-fill: #10B981;" />
+                <Text text="Sepanjang tahun" style="-fx-font-size: 11; -fx-fill: #94A3B8;" />
+            </VBox>
+        </VBox>
+        
+        <!-- Card 3: Pembayaran Tertunda -->
+        <VBox styleClass="card" HBox.hgrow="ALWAYS">
+            <padding><Insets top="20" right="20" bottom="20" left="20"/></padding>
+            <VBox spacing="10">
+                <Text text="💳 Pembayaran Tertunda" style="-fx-font-size: 12; -fx-fill: #64748B; -fx-font-weight: bold;" />
+                <Text text="Rp 300.000" style="-fx-font-size: 32; -fx-font-weight: bold; -fx-fill: #EF4444;" />
+                <Text text="Dari 2 appointment" style="-fx-font-size: 11; -fx-fill: #94A3B8;" />
+            </VBox>
+        </VBox>
+    </HBox>
+    
+    <!-- Quick Actions -->
+    <VBox spacing="15">
+        <Text text="Aksi Cepat" style="-fx-font-size: 18; -fx-font-weight: bold; -fx-fill: #1E293B;" />
+        <HBox spacing="12">
+            <Button text="➕ Booking Baru" styleClass="btn-primary" />
+            <Button text="📋 Lihat Riwayat" styleClass="btn-secondary" />
+            <Button text="💳 Bayar Tagihan" styleClass="btn-tertiary" />
+            <Region HBox.hgrow="ALWAYS" />
+        </HBox>
+    </VBox>
+    
+    <!-- Recent Appointments Section -->
+    <VBox spacing="15" VBox.vgrow="ALWAYS">
+        <Text text="Appointment Terbaru" style="-fx-font-size: 18; -fx-font-weight: bold; -fx-fill: #1E293B;" />
+        
+        <HBox spacing="15" styleClass="card">
+            <padding><Insets top="15" right="15" bottom="15" left="15"/></padding>
+            <VBox spacing="5" HBox.hgrow="ALWAYS">
+                <Text text="Dr. Rudi Hartono - Dokter Umum" style="-fx-font-size: 13; -fx-font-weight: bold; -fx-fill: #1E293B;" />
+                <Text text="📅 10 April 2026, 14:00 WIB" style="-fx-font-size: 11; -fx-fill: #64748B;" />
+                <Text text="Status: Menunggu" style="-fx-font-size: 11; -fx-fill: #F59E0B; -fx-font-weight: bold;" />
+            </VBox>
+            <Button text="Lihat Detail" styleClass="btn-secondary" />
+        </HBox>
+        
+        <HBox spacing="15" styleClass="card">
+            <padding><Insets top="15" right="15" bottom="15" left="15"/></padding>
+            <VBox spacing="5" HBox.hgrow="ALWAYS">
+                <Text text="Dr. Siti Nurhaliza - Dokter Gigi" style="-fx-font-size: 13; -fx-font-weight: bold; -fx-fill: #1E293B;" />
+                <Text text="📅 15 April 2026, 10:30 WIB" style="-fx-font-size: 11; -fx-fill: #64748B;" />
+                <Text text="Status: Selesai" style="-fx-font-size: 11; -fx-fill: #10B981; -fx-font-weight: bold;" />
+            </VBox>
+            <Button text="Lihat Detail" styleClass="btn-secondary" />
+        </HBox>
+    </VBox>
+    
+    <Region VBox.vgrow="ALWAYS" />
+</VBox>

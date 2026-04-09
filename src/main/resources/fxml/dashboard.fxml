@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.text.*?>
+<?import javafx.geometry.Insets?>
+
+<!-- Main Dashboard Container -->
+<VBox spacing="0" style="-fx-background-color: #F8FAFC;" VBox.vgrow="ALWAYS"
+      xmlns:fx="http://javafx.com/fxml/1" 
+      fx:controller="com.healthy.healthy.controller.DashboardController">
+    
+    <!-- ============= TOP: HEADER ============= -->
+    <HBox spacing="20" alignment="CENTER_RIGHT" styleClass="header">
+        <padding><Insets top="15" right="30" bottom="15" left="30"/></padding>
+        <VBox HBox.hgrow="ALWAYS">
+            <Label text="Shield Health" styleClass="app-title" />
+        </VBox>
+        
+        <!-- User Info -->
+        <VBox spacing="3" alignment="CENTER_RIGHT">
+            <Label fx:id="lblUserName" text="User" styleClass="user-name" />
+            <Label fx:id="lblUserRole" text="Pasien" styleClass="user-role" />
+        </VBox>
+        
+        <!-- Logout Button -->
+        <Button text="🚪 Logout" onAction="#handleLogout" styleClass="btn-logout" />
+    </HBox>
+    
+    <!-- ============= MAIN CONTENT ============= -->
+    <HBox spacing="0" VBox.vgrow="ALWAYS">
+        
+        <!-- SIDEBAR -->
+        <VBox fx:id="sidebar" spacing="8" styleClass="sidebar" VBox.vgrow="ALWAYS">
+            <padding><Insets top="20" left="15" right="15" bottom="20"/></padding>
+            
+            <Text text="Menu" style="-fx-font-size: 12; -fx-fill: #64748B; -fx-font-weight: bold;" />
+            <Separator style="-fx-padding: 5 0;" />
+            
+            <Button text="🏠 Dashboard" onAction="#showDashboard" styleClass="menu-btn" />
+            <Button text="👤 Profil Saya" onAction="#showProfile" styleClass="menu-btn" />
+            <Button text="📅 Booking Dokter" onAction="#showBooking" styleClass="menu-btn" />
+            <Button text="📋 Diagnosa" onAction="#showDiagnosis" styleClass="menu-btn" />
+            <Button text="💳 Pembayaran" onAction="#showPayment" styleClass="menu-btn" />
+            
+            <Separator style="-fx-padding: 10 0;" />
+            
+            <Button text="⚙️ Pengaturan" onAction="#showSettings" styleClass="menu-btn" />
+            <Button text="❓ Bantuan" onAction="#showHelp" styleClass="menu-btn" />
+            
+            <Region VBox.vgrow="ALWAYS" />
+        </VBox>
+        
+        <!-- MAIN CONTENT AREA -->
+        <StackPane fx:id="contentPane" HBox.hgrow="ALWAYS" VBox.vgrow="ALWAYS" 
+                   style="-fx-padding: 30; -fx-background-color: #F8FAFC;">
+            <!-- View content akan di-load di sini secara dinamis -->
+        </StackPane>
+    </HBox>
+</VBox>

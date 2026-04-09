@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.text.*?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.shape.Circle?>
+
+<BorderPane xmlns:fx="http://javafx.com/fxml/1" 
+            fx:controller="com.healthy.healthy.controller.DashboardController"
+            stylesheets="@../css/modern_style.css">
+    
+    <!-- ============= TOP: HEADER ============= -->
+    <top>
+        <HBox styleClass="header" spacing="20" alignment="CENTER_RIGHT">
+            <padding><Insets top="15" right="30" bottom="15" left="30"/></padding>
+            <VBox HBox.hgrow="ALWAYS">
+                <Label text="Shield Health" styleClass="app-title" />
+            </VBox>
+            
+            <!-- User Info Section -->
+            <VBox spacing="5" alignment="CENTER_RIGHT">
+                <Label fx:id="lblUserName" text="Moch Riezky" styleClass="user-name" />
+                <Label fx:id="lblUserRole" text="Pasien" styleClass="user-role" />
+            </VBox>
+            
+            <!-- Avatar / Icon -->
+            <Circle radius="25" fill="#10B981" />
+            
+            <!-- Logout Button -->
+            <Button text="🚪 Logout" onAction="#handleLogout" styleClass="btn-logout" />
+        </HBox>
+    </top>
+    
+    <!-- ============= LEFT: SIDEBAR ============= -->
+    <left>
+        <VBox fx:id="sidebar" styleClass="sidebar" spacing="10">
+            <padding><Insets top="20" left="0" right="0" bottom="20"/></padding>
+            
+            <!-- Menu Items -->
+            <Button text="🏠 Dashboard" onAction="#showDashboard" styleClass="menu-btn" />
+            <Button text="👤 Profil Saya" onAction="#showProfile" styleClass="menu-btn" />
+            <Button text="📅 Booking Dokter" onAction="#showBooking" styleClass="menu-btn" />
+            <Button text="📋 Diagnosa" onAction="#showDiagnosis" styleClass="menu-btn" />
+            <Button text="💳 Pembayaran" onAction="#showPayment" styleClass="menu-btn" />
+            
+            <Separator />
+            
+            <Button text="⚙️ Pengaturan" onAction="#showSettings" styleClass="menu-btn" />
+            <Button text="❓ Bantuan" onAction="#showHelp" styleClass="menu-btn" />
+        </VBox>
+    </left>
+    
+    <!-- ============= CENTER: MAIN CONTENT ============= -->
+    <center>
+        <StackPane fx:id="contentPane" style="-fx-background-color: #F8FAFC;">
+            <!-- Dashboard akan di-load di sini -->
+        </StackPane>
+    </center>
+</BorderPane>

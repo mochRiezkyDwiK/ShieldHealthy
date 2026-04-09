@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.text.*?>
+<?import javafx.geometry.Insets?>
+
+<VBox spacing="20" style="-fx-background-color: transparent;" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.healthy.healthy.controller.PaymentController">
+    <padding><Insets top="10" right="10" bottom="10" left="10"/></padding>
+    
+    <Text text="💳 Rincian Pembayaran" style="-fx-font-size: 24; -fx-font-weight: bold; -fx-fill: #1E293B;" />
+    
+    <!-- Daftar Pembayaran Belum Lunas -->
+    <VBox spacing="10" style="-fx-background-color: white; -fx-padding: 20; -fx-background-radius: 15; -fx-effect: dropshadow(three-pass-box, rgba(0,0,0,0.05), 10, 0, 0, 5);">
+        <Label text="Daftar Pembayaran Belum Lunas" style="-fx-font-weight: bold; -fx-font-size: 14;" />
+        
+        <TableView fx:id="tablePayment" VBox.vgrow="ALWAYS" prefHeight="250">
+            <columns>
+                <TableColumn fx:id="colTanggal" text="Tanggal" prefWidth="130" />
+                <TableColumn fx:id="colDokter" text="Dokter" prefWidth="130" />
+                <TableColumn fx:id="colBiaya" text="Biaya" prefWidth="100" />
+                <TableColumn fx:id="colStatus" text="Status" prefWidth="100" />
+                <TableColumn fx:id="colAksi" text="Aksi" prefWidth="100" />
+            </columns>
+        </TableView>
+    </VBox>
+    
+    <!-- Ringkasan Total -->
+    <VBox spacing="15" style="-fx-background-color: #F0F9FF; -fx-padding: 20; -fx-background-radius: 15; -fx-border-color: #0EA5E9; -fx-border-width: 1; -fx-border-radius: 15;">
+        <HBox spacing="50">
+            <Label text="Total Tagihan Belum Dibayar:" style="-fx-font-size: 14; -fx-font-weight: bold;" />
+            <Label fx:id="lblTotalTagihan" text="Rp 0" style="-fx-font-size: 14; -fx-font-weight: bold; -fx-text-fill: #DC2626;" />
+        </HBox>
+        
+        <Label fx:id="lblKeterangan" text="Belum ada pembayaran yang tertunda" textFill="#64748B" style="-fx-font-size: 12;" />
+    </VBox>
+</VBox>

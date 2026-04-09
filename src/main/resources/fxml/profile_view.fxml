@@ -1,0 +1,159 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.text.*?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.shape.Circle?>
+
+<ScrollPane xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="com.healthy.healthy.controller.ProfileController"
+            fitToWidth="true" fitToHeight="false"
+            style="-fx-background: transparent; -fx-background-color: transparent;">
+    
+    <VBox spacing="30" style="-fx-background-color: #F8FAFC;" prefWidth="1000">
+        <padding><Insets top="40" right="40" bottom="40" left="40"/></padding>
+        
+        <!-- ============= PAGE HEADER ============= -->
+        <VBox spacing="10">
+            <Label text="Profil Saya" style="-fx-font-size: 28; -fx-font-weight: bold; -fx-text-fill: #1E293B;" />
+            <Label text="Kelola informasi pribadi dan preferensi akun Anda" styleClass="label-subtitle" />
+        </VBox>
+        
+        <!-- ============= USER INFO CARD ============= -->
+        <VBox styleClass="card" spacing="20">
+            <padding><Insets top="25" right="25" bottom="25" left="25"/></padding>
+            
+            <!-- Profile Header -->
+            <HBox spacing="20" alignment="TOP_LEFT">
+                <Circle radius="50" fill="#10B981" />
+                <VBox spacing="8">
+                    <Label fx:id="lblProfileName" text="Moch Riezky" style="-fx-font-size: 18; -fx-font-weight: bold; -fx-text-fill: #1E293B;" />
+                    <Label fx:id="lblProfileEmail" text="riezky@example.com" styleClass="label-subtitle" />
+                    <Label text="✓ Akun Terverifikasi" style="-fx-text-fill: #10B981; -fx-font-size: 12;" />
+                </VBox>
+            </HBox>
+            
+            <Separator />
+            
+            <!-- Personal Information -->
+            <VBox spacing="15">
+                <Label text="Informasi Pribadi" style="-fx-font-size: 14; -fx-font-weight: bold; -fx-text-fill: #1E293B;" />
+                
+                <!-- Name -->
+                <VBox styleClass="form-group">
+                    <Label text="Nama Lengkap" styleClass="form-label" />
+                    <TextField fx:id="tfNama" text="Moch Riezky" styleClass="text-input" />
+                </VBox>
+                
+                <!-- Email -->
+                <VBox styleClass="form-group">
+                    <Label text="Email" styleClass="form-label" />
+                    <TextField fx:id="tfEmail" text="riezky@example.com" styleClass="text-input" />
+                </VBox>
+                
+                <!-- Phone -->
+                <VBox styleClass="form-group">
+                    <Label text="Nomor Telepon" styleClass="form-label" />
+                    <TextField fx:id="tfPhone" text="+62 812 3456 7890" styleClass="text-input" />
+                </VBox>
+                
+                <!-- Date of Birth -->
+                <VBox styleClass="form-group">
+                    <Label text="Tanggal Lahir" styleClass="form-label" />
+                    <DatePicker fx:id="dpBirthDate" styleClass="text-input" />
+                </VBox>
+                
+                <!-- Gender -->
+                <VBox styleClass="form-group">
+                    <Label text="Jenis Kelamin" styleClass="form-label" />
+                    <ComboBox fx:id="cbGender" styleClass="text-input" promptText="Pilih jenis kelamin" />
+                </VBox>
+                
+                <!-- Address -->
+                <VBox styleClass="form-group">
+                    <Label text="Alamat" styleClass="form-label" />
+                    <TextArea fx:id="taAddress" text="Jl. Merdeka No. 123, Semarang, Jawa Tengah 50123" 
+                             styleClass="text-input" wrapText="true" prefHeight="80" />
+                </VBox>
+            </VBox>
+            
+            <HBox spacing="12" alignment="CENTER_RIGHT">
+                <Button text="✎ Edit Profil" onAction="#handleEditProfile" styleClass="btn-primary" style="-fx-padding: 10 20;" />
+                <Button text="🔄 Reset" onAction="#handleResetForm" styleClass="btn-cancel" style="-fx-padding: 10 20;" />
+            </HBox>
+        </VBox>
+        
+        <!-- ============= MEDICAL INFORMATION CARD ============= -->
+        <VBox styleClass="card" spacing="20">
+            <padding><Insets top="25" right="25" bottom="25" left="25"/></padding>
+            
+            <Label text="Informasi Medis" style="-fx-font-size: 14; -fx-font-weight: bold; -fx-text-fill: #1E293B;" />
+            
+            <!-- Blood Type -->
+            <VBox styleClass="form-group">
+                <Label text="Golongan Darah" styleClass="form-label" />
+                <ComboBox fx:id="cbBloodType" styleClass="text-input" promptText="Pilih golongan darah" />
+            </VBox>
+            
+            <!-- Allergies -->
+            <VBox styleClass="form-group">
+                <Label text="Alergi (jika ada)" styleClass="form-label" />
+                <TextArea fx:id="taAllergies" promptText="Contoh: Penisilin, Makanan laut, dll" 
+                         styleClass="text-input" wrapText="true" prefHeight="80" />
+            </VBox>
+            
+            <!-- Medical Notes -->
+            <VBox styleClass="form-group">
+                <Label text="Catatan Kesehatan Lainnya" styleClass="form-label" />
+                <TextArea fx:id="taMedicalNotes" promptText="Kondisi kesehatan khusus atau riwayat penyakit..." 
+                         styleClass="text-input" wrapText="true" prefHeight="80" />
+            </VBox>
+            
+            <HBox spacing="12" alignment="CENTER_RIGHT">
+                <Button text="💾 Simpan" onAction="#handleSaveMedicalInfo" styleClass="btn-primary" style="-fx-padding: 10 20;" />
+            </HBox>
+        </VBox>
+        
+        <!-- ============= ACCOUNT SETTINGS CARD ============= -->
+        <VBox styleClass="card" spacing="20">
+            <padding><Insets top="25" right="25" bottom="25" left="25"/></padding>
+            
+            <Label text="Keamanan Akun" style="-fx-font-size: 14; -fx-font-weight: bold; -fx-text-fill: #1E293B;" />
+            
+            <VBox spacing="12">
+                <HBox spacing="15" alignment="CENTER_LEFT">
+                    <VBox spacing="5">
+                        <Label text="Ubah Password" style="-fx-font-size: 13; -fx-font-weight: bold; -fx-text-fill: #1E293B;" />
+                        <Label text="Tingkatkan keamanan akun Anda dengan password yang kuat" 
+                               style="-fx-font-size: 11; -fx-text-fill: #64748B;" />
+                    </VBox>
+                    <Region HBox.hgrow="ALWAYS" />
+                    <Button text="🔐 Ubah Password" onAction="#handleChangePassword" styleClass="btn-secondary" style="-fx-padding: 10 15;" />
+                </HBox>
+                
+                <Separator />
+                
+                <HBox spacing="15" alignment="CENTER_LEFT">
+                    <VBox spacing="5">
+                        <Label text="Verifikasi Dua Faktor" style="-fx-font-size: 13; -fx-font-weight: bold; -fx-text-fill: #1E293B;" />
+                        <Label text="Tambahkan lapisan keamanan ekstra dengan 2FA" 
+                               style="-fx-font-size: 11; -fx-text-fill: #64748B;" />
+                    </VBox>
+                    <Region HBox.hgrow="ALWAYS" />
+                    <Button text="✓ Aktif" style="-fx-padding: 8 15; -fx-background-color: #ECFDF5; -fx-text-fill: #10B981; -fx-border-color: #10B981; -fx-border-radius: 6; -fx-background-radius: 6;" />
+                </HBox>
+            </VBox>
+        </VBox>
+        
+        <!-- ============= DANGER ZONE ============= -->
+        <VBox styleClass="card" spacing="15" style="-fx-border-color: #FCA5A5;">
+            <padding><Insets top="25" right="25" bottom="25" left="25"/></padding>
+            
+            <Label text="Zona Bahaya" style="-fx-font-size: 14; -fx-font-weight: bold; -fx-text-fill: #EF4444;" />
+            <Label text="Tindakan di bagian ini tidak dapat dibatalkan. Lakukan dengan hati-hati." 
+                   style="-fx-font-size: 12; -fx-text-fill: #64748B;" wrapText="true" />
+            
+            <Button text="❌ Hapus Akun" onAction="#handleDeleteAccount" style="-fx-padding: 12 20; -fx-background-color: #FEE2E2; -fx-text-fill: #EF4444; -fx-border-color: #FCA5A5; -fx-border-width: 1; -fx-border-radius: 6; -fx-background-radius: 6; -fx-cursor: hand;" />
+        </VBox>
+    </VBox>
+</ScrollPane>

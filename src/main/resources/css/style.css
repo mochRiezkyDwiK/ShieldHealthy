@@ -1,0 +1,105 @@
+/* Palet Warna Kesehatan: Putih Bersih, Biru Medis (#007bff), dan Abu Muda */
+.root {
+    -fx-background-color: #F8FAFC;
+}
+
+/* --- SPLASH SCREEN STYLES --- */
+.splash-root {
+    -fx-background-color: white;
+    -fx-background-radius: 30;
+    /* Efek bayangan luar tipis biar splash-nya 'mengambang' */
+    -fx-effect: dropshadow(three-pass-box, rgba(0,0,0,0.1), 30, 0, 0, 10);
+}
+
+.logo-text-splash {
+    -fx-font-family: "Segoe UI Semibold", SansSerif;
+    -fx-font-size: 48px;
+    -fx-fill: #1E293B; /* Navy Gelap */
+}
+
+.glow-accent {
+    -fx-fill: #3B82F6; /* Biru Medis */
+    /* Efek glow biru muda tipis */
+    -fx-effect: dropshadow(three-pass-box, rgba(59, 130, 246, 0.5), 15, 0.5, 0, 0);
+}
+
+.lbl-status {
+    -fx-font-family: "Segoe UI", SansSerif;
+    -fx-font-size: 13px;
+    -fx-text-fill: #64748B;
+}
+
+/* ProgressBar Custom: Lebih tipis dan melengkung sempurna */
+.progress-bar-splash .bar {
+    -fx-background-color: #3B82F6;
+    -fx-background-radius: 10;
+    -fx-padding: 3px;
+}
+.progress-bar-splash .track {
+    -fx-background-color: #E2E8F0;
+    -fx-background-radius: 10;
+}
+
+/* --- LOGIN SCREEN STYLES --- */
+.login-root {
+    -fx-background-color: #F8FAFC;
+}
+
+.main-card {
+    -fx-background-color: white;
+    -fx-background-radius: 25;
+    -fx-effect: dropshadow(three-pass-box, rgba(0,0,0,0.08), 25, 0, 0, 12);
+}
+
+.logo-text-login {
+    -fx-font-family: "Segoe UI Semibold", SansSerif;
+    -fx-font-size: 38px;
+    -fx-fill: #1E293B;
+}
+
+.btn-primary {
+    -fx-background-color: #0F172A;
+    -fx-text-fill: white;
+    -fx-font-family: "Segoe UI Semibold";
+    -fx-font-size: 14px;
+    -fx-background-radius: 12;
+    -fx-padding: 14;
+    -fx-cursor: hand;
+}
+.btn-primary:hover {
+    -fx-background-color: #334155;
+}
+
+.text-field-custom {
+    -fx-background-color: #F1F5F9;
+    -fx-background-radius: 12;
+    -fx-padding: 14;
+    -fx-border-color: #E2E8F0;
+    -fx-border-radius: 12;
+    -fx-text-fill: #1E293B;
+}
+.text-field-custom:focused {
+    -fx-border-color: #3B82F6;
+    -fx-background-color: white;
+}
+.btn-menu {
+    -fx-background-color: transparent;
+    -fx-text-fill: #94A3B8;
+    -fx-alignment: CENTER_LEFT;
+    -fx-padding: 10 15;
+    -fx-font-size: 14px;
+    -fx-cursor: hand;
+}
+
+.btn-menu:hover {
+    -fx-background-color: #334155;
+    -fx-text-fill: white;
+    -fx-background-radius: 8;
+}
+
+.card {
+    -fx-background-color: white;
+    -fx-background-radius: 15;
+    -fx-padding: 20;
+    -fx-effect: dropshadow(three-pass-box, rgba(0,0,0,0.05), 10, 0, 0, 5);
+}
