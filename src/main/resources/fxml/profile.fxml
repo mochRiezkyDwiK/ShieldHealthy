@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<BorderPane xmlns:fx="http://javafx.com/fxml"
+            fx:controller="com.shieldhealthy.controller.ProfileController"
+            styleClass="root-pane"
+            prefWidth="900" prefHeight="650">
+    <left>
+        <VBox styleClass="sidebar" prefWidth="220" spacing="8">
+            <Label text="🏥 Shield Health" styleClass="sidebar-brand"/>
+            <Separator/>
+            <Button text="🏠  Dashboard" onAction="#handleBack" styleClass="sidebar-btn" maxWidth="Infinity"/>
+        </VBox>
+    </left>
+    <center>
+        <ScrollPane fitToWidth="true">
+            <VBox spacing="20" style="-fx-padding: 30px;">
+                <Label text="My Profile" styleClass="page-title"/>
+                <HBox spacing="30">
+                    <VBox spacing="12" prefWidth="380" styleClass="form-card">
+                        <Label text="Personal Information" styleClass="section-title"/>
+                        <Label text="Full Name" styleClass="field-label"/>
+                        <TextField fx:id="fullNameField" styleClass="text-field-styled"/>
+                        <Label text="Email (read-only)" styleClass="field-label"/>
+                        <TextField fx:id="emailField" styleClass="text-field-styled" editable="false"/>
+                        <Label text="Phone Number" styleClass="field-label"/>
+                        <TextField fx:id="phoneField" styleClass="text-field-styled"/>
+                        <Label text="Blood Type" styleClass="field-label"/>
+                        <ComboBox fx:id="bloodTypeComboBox" maxWidth="Infinity"/>
+                        <Label text="Allergies" styleClass="field-label"/>
+                        <TextArea fx:id="allergiesArea" prefRowCount="3" wrapText="true"/>
+                        <Label fx:id="profileInfoLabel" styleClass="info-label" wrapText="true"/>
+                        <Button text="💾 Save Profile" onAction="#handleSaveProfile" styleClass="btn-primary" maxWidth="Infinity"/>
+                    </VBox>
+                    <VBox spacing="12" prefWidth="320" styleClass="form-card">
+                        <Label text="Change Password" styleClass="section-title"/>
+                        <Label text="Current Password" styleClass="field-label"/>
+                        <PasswordField fx:id="oldPasswordField" styleClass="text-field-styled"/>
+                        <Label text="New Password" styleClass="field-label"/>
+                        <PasswordField fx:id="newPasswordField" styleClass="text-field-styled"/>
+                        <Label text="Confirm New Password" styleClass="field-label"/>
+                        <PasswordField fx:id="confirmNewPasswordField" styleClass="text-field-styled"/>
+                        <Label fx:id="passwordInfoLabel" styleClass="info-label" wrapText="true"/>
+                        <Button text="🔒 Change Password" onAction="#handleChangePassword" styleClass="btn-secondary" maxWidth="Infinity"/>
+                    </VBox>
+                </HBox>
+            </VBox>
+        </ScrollPane>
+    </center>
+</BorderPane>

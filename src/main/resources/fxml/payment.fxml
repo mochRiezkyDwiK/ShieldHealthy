@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<BorderPane xmlns:fx="http://javafx.com/fxml"
+            fx:controller="com.shieldhealthy.controller.PaymentController"
+            styleClass="root-pane"
+            prefWidth="1000" prefHeight="650">
+    <left>
+        <VBox styleClass="sidebar" prefWidth="220" spacing="8">
+            <Label text="🏥 Shield Health" styleClass="sidebar-brand"/>
+            <Separator/>
+            <Button text="🏠  Dashboard" onAction="#handleBack" styleClass="sidebar-btn" maxWidth="Infinity"/>
+        </VBox>
+    </left>
+    <center>
+        <VBox spacing="16" style="-fx-padding: 20px;">
+            <Label text="Payment Management" styleClass="page-title"/>
+            <Label fx:id="infoLabel" styleClass="info-label" wrapText="true"/>
+            <TableView fx:id="paymentTable" VBox.vgrow="ALWAYS">
+                <columns>
+                    <TableColumn fx:id="appointmentDateColumn" text="Appointment Date" prefWidth="140"/>
+                    <TableColumn fx:id="doctorColumn" text="Doctor" prefWidth="180"/>
+                    <TableColumn fx:id="amountColumn" text="Amount" prefWidth="120"/>
+                    <TableColumn fx:id="statusColumn" text="Status" prefWidth="100"/>
+                    <TableColumn fx:id="methodColumn" text="Method" prefWidth="110"/>
+                    <TableColumn fx:id="receiptColumn" text="Receipt #" prefWidth="150"/>
+                </columns>
+            </TableView>
+            <HBox spacing="12">
+                <Button text="✅ Confirm Payment" onAction="#handleConfirmPayment" styleClass="btn-primary"/>
+            </HBox>
+        </VBox>
+    </center>
+</BorderPane>

@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<BorderPane xmlns:fx="http://javafx.com/fxml"
+            fx:controller="com.shieldhealthy.controller.AppointmentController"
+            styleClass="root-pane"
+            prefWidth="1000" prefHeight="650">
+    <left>
+        <VBox styleClass="sidebar" prefWidth="220" spacing="8">
+            <Label text="🏥 Shield Health" styleClass="sidebar-brand"/>
+            <Separator/>
+            <Button text="🏠  Dashboard" onAction="#handleBack" styleClass="sidebar-btn" maxWidth="Infinity"/>
+        </VBox>
+    </left>
+    <center>
+        <VBox spacing="16" style="-fx-padding: 20px;">
+            <Label text="Appointment Management" styleClass="page-title"/>
+            <HBox spacing="20">
+                <VBox spacing="12" prefWidth="320" styleClass="form-card">
+                    <Label text="Book New Appointment" styleClass="section-title"/>
+                    <Label text="Select Doctor" styleClass="field-label"/>
+                    <ComboBox fx:id="doctorComboBox" maxWidth="Infinity" styleClass="combo-styled"/>
+                    <Label text="Select Date" styleClass="field-label"/>
+                    <DatePicker fx:id="appointmentDatePicker" maxWidth="Infinity"/>
+                    <Label text="Notes (optional)" styleClass="field-label"/>
+                    <TextArea fx:id="notesArea" promptText="Any notes for the doctor..." prefRowCount="3"/>
+                    <Label fx:id="infoLabel" styleClass="info-label" wrapText="true"/>
+                    <Button text="📅 Book Appointment" onAction="#handleBookAppointment" styleClass="btn-primary" maxWidth="Infinity"/>
+                    <Button text="❌ Cancel Selected" onAction="#handleCancelAppointment" styleClass="btn-danger" maxWidth="Infinity"/>
+                </VBox>
+                <VBox spacing="8" HBox.hgrow="ALWAYS">
+                    <Label text="My Appointments" styleClass="section-title"/>
+                    <TableView fx:id="appointmentsTable" VBox.vgrow="ALWAYS">
+                        <columns>
+                            <TableColumn fx:id="queueColumn" text="Queue #" prefWidth="70"/>
+                            <TableColumn fx:id="doctorColumn" text="Doctor" prefWidth="180"/>
+                            <TableColumn fx:id="dateColumn" text="Date" prefWidth="100"/>
+                            <TableColumn fx:id="timeColumn" text="Time" prefWidth="80"/>
+                            <TableColumn fx:id="estimatedTimeColumn" text="Est. Time" prefWidth="80"/>
+                            <TableColumn fx:id="statusColumn" text="Status" prefWidth="100"/>
+                        </columns>
+                    </TableView>
+                </VBox>
+            </HBox>
+        </VBox>
+    </center>
+</BorderPane>
