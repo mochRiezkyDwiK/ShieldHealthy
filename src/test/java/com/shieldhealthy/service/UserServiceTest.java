@@ -63,4 +63,25 @@ class UserServiceTest {
         assertEquals(BloodType.A, updated.getBloodType());
         assertEquals("Peanuts", updated.getAllergies());
     }
+
+    @Test
+    void testChangePasswordSucceeds() {
+        User user = userService.register("Eve", "eve@example.com", "oldpassword", "08111000000");
+        // Should not throw
+        assertDoesNotThrow(() -> userService.changePassword(user.getId(), "oldpassword", "newpassword"));
+        // New password must work
+        Optional<User> result = userService.login("eve@example.com", "newpassword");
+        assertTrue(result.isPresent());
+    }
+
+    @Test
+    void testChangePasswordWithWrongOldPasswordFails() {
+        User user = userService.register("Frank", "frank@example.com", "mypassword", "08222000000");
+        assertThrows(IllegalArgumentException.class, () ->
+                userService.changePassword(user.getId(), "wrongoldpassword", "newpassword")
+        );
+        // Original password still works
+        Optional<User> result = userService.login("frank@example.com", "mypassword");
+        assertTrue(result.isPresent());
+    }
 }

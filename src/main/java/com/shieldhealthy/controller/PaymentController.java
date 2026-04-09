@@ -80,9 +80,9 @@ public class PaymentController {
         Optional<String> result = dialog.showAndWait();
         result.ifPresent(method -> {
             try {
-                paymentService.confirmPayment(selected.getId(), method);
+                Payment confirmed = paymentService.confirmPayment(selected.getId(), method);
                 infoLabel.setStyle("-fx-text-fill: #28a745;");
-                infoLabel.setText("Payment confirmed! Receipt: RCPT generated.");
+                infoLabel.setText("Payment confirmed! Receipt #: " + confirmed.getReceiptNumber());
                 loadPayments();
             } catch (Exception e) {
                 infoLabel.setStyle("-fx-text-fill: #dc3545;");
