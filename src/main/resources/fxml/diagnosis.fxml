@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<BorderPane xmlns:fx="http://javafx.com/fxml"
+            fx:controller="com.shieldhealthy.controller.DiagnosisController"
+            styleClass="root-pane"
+            prefWidth="1000" prefHeight="650">
+    <left>
+        <VBox styleClass="sidebar" prefWidth="220" spacing="8">
+            <Label text="🏥 Shield Health" styleClass="sidebar-brand"/>
+            <Separator/>
+            <Button text="🏠  Dashboard" onAction="#handleBack" styleClass="sidebar-btn" maxWidth="Infinity"/>
+        </VBox>
+    </left>
+    <center>
+        <VBox spacing="16" style="-fx-padding: 20px;">
+            <Label text="Medical History" styleClass="page-title"/>
+            <HBox spacing="20" VBox.vgrow="ALWAYS">
+                <VBox HBox.hgrow="ALWAYS" spacing="8">
+                    <Label text="Diagnosis Records" styleClass="section-title"/>
+                    <TableView fx:id="diagnosisTable" VBox.vgrow="ALWAYS">
+                        <columns>
+                            <TableColumn fx:id="dateColumn" text="Date" prefWidth="140"/>
+                            <TableColumn fx:id="doctorColumn" text="Doctor" prefWidth="180"/>
+                            <TableColumn fx:id="diagnosisColumn" text="Diagnosis" prefWidth="200"/>
+                            <TableColumn fx:id="prescriptionColumn" text="Prescription" prefWidth="200"/>
+                        </columns>
+                    </TableView>
+                </VBox>
+                <VBox prefWidth="300" spacing="8">
+                    <Label text="Details" styleClass="section-title"/>
+                    <TextArea fx:id="detailArea" prefRowCount="20" editable="false" wrapText="true" VBox.vgrow="ALWAYS"/>
+                </VBox>
+            </HBox>
+        </VBox>
+    </center>
+</BorderPane>
