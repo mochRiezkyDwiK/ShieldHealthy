@@ -4,6 +4,7 @@ import com.shieldhealthy.model.*;
 import com.shieldhealthy.repository.AppointmentRepository;
 import com.shieldhealthy.repository.PaymentRepository;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -11,6 +12,7 @@ import java.math.BigDecimal;
 import java.time.LocalDateTime;
 import java.util.List;
 import java.util.Optional;
+import java.util.UUID;
 import java.util.stream.Collectors;
 
 @Service
@@ -18,6 +20,9 @@ public class PaymentService {
 
     private final PaymentRepository paymentRepository;
     private final AppointmentRepository appointmentRepository;
+
+    @Value("${payment.default-consultation-fee:100000}")
+    private BigDecimal defaultConsultationFee;
 
     @Autowired
     public PaymentService(PaymentRepository paymentRepository, AppointmentRepository appointmentRepository) {
@@ -42,7 +47,7 @@ public class PaymentService {
         payment.setStatus(PaymentStatus.PAID);
         payment.setPaymentMethod(paymentMethod);
         payment.setPaymentDate(LocalDateTime.now());
-        payment.setReceiptNumber("RCPT" + java.util.UUID.randomUUID().toString().replace("-", "").substring(0, 12).toUpperCase());
+        payment.setReceiptNumber(generateReceiptNumber());
         return paymentRepository.save(payment);
     }
 
@@ -56,10 +61,9 @@ public class PaymentService {
             return existing.get();
         }
 
-        final BigDecimal DEFAULT_CONSULTATION_FEE = BigDecimal.valueOf(100000);
         BigDecimal fee = appointment.getDoctor().getConsultationFee();
         if (fee == null) {
-            fee = DEFAULT_CONSULTATION_FEE;
+            fee = defaultConsultationFee;
         }
 
         Payment payment = new Payment();
@@ -67,5 +71,9 @@ public class PaymentService {
         payment.setAmount(fee);
         payment.setStatus(PaymentStatus.PENDING);
         return paymentRepository.save(payment);
+    }
+
+    private String generateReceiptNumber() {
+        return "RCPT" + UUID.randomUUID().toString().replace("-", "").substring(0, 12).toUpperCase();
     }
 }

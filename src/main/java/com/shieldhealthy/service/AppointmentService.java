@@ -7,6 +7,7 @@ import com.shieldhealthy.model.User;
 import com.shieldhealthy.repository.AppointmentRepository;
 import com.shieldhealthy.repository.DoctorRepository;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -20,6 +21,12 @@ public class AppointmentService {
 
     private final AppointmentRepository appointmentRepository;
     private final DoctorRepository doctorRepository;
+
+    @Value("${appointment.consultation-duration-minutes:15}")
+    private int consultationDurationMinutes;
+
+    @Value("${appointment.base-start-time:08:00}")
+    private String baseStartTime;
 
     @Autowired
     public AppointmentService(AppointmentRepository appointmentRepository, DoctorRepository doctorRepository) {
@@ -35,9 +42,8 @@ public class AppointmentService {
         long existingCount = appointmentRepository.countByDoctorAndAppointmentDate(doctor, date);
         int queueNumber = (int) existingCount + 1;
 
-        final int CONSULTATION_DURATION_MINUTES = 15;
-        LocalTime baseTime = LocalTime.of(8, 0);
-        LocalTime estimatedTime = baseTime.plusMinutes((long) (queueNumber - 1) * CONSULTATION_DURATION_MINUTES);
+        LocalTime baseTime = LocalTime.parse(baseStartTime);
+        LocalTime estimatedTime = baseTime.plusMinutes((long) (queueNumber - 1) * consultationDurationMinutes);
 
         Appointment appointment = new Appointment();
         appointment.setPatient(patient);
