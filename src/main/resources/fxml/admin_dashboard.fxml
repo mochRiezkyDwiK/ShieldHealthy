@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.text.*?>
+<?import javafx.geometry.Insets?>
+
+<VBox spacing="0" style="-fx-background-color: #F8FAFC;" VBox.vgrow="ALWAYS"
+      xmlns:fx="http://javafx.com/fxml/1" 
+      fx:controller="com.healthy.healthy.controller.AdminDashboardController">
+    
+    <HBox spacing="20" alignment="CENTER_RIGHT" style="-fx-background-color: white; -fx-border-color: #E2E8F0; -fx-border-width: 0 0 1 0;">
+        <padding><Insets top="15" right="30" bottom="15" left="30"/></padding>
+        <VBox HBox.hgrow="ALWAYS">
+            <Label text="🛡️ Shield Health Admin Panel" style="-fx-font-size: 20; -fx-font-weight: bold; -fx-text-fill: #1E293B;" />
+        </VBox>
+        
+        <VBox spacing="3" alignment="CENTER_RIGHT">
+            <Label fx:id="lblAdminName" text="Admin" style="-fx-font-weight: bold; -fx-text-fill: #1E293B;" />
+            <Label fx:id="lblAdminRole" text="Administrator" style="-fx-font-size: 11; -fx-text-fill: #64748B;" />
+        </VBox>
+        
+        <Button text="🚪 Logout" onAction="#handleLogout" 
+                style="-fx-background-color: #FEE2E2; -fx-text-fill: #EF4444; -fx-cursor: hand; -fx-font-weight: bold;" />
+    </HBox>
+    
+    <HBox spacing="0" VBox.vgrow="ALWAYS">
+        
+        <VBox fx:id="sidebar" spacing="8" minWidth="220" style="-fx-background-color: white; -fx-border-color: #E2E8F0; -fx-border-width: 0 1 0 0;">
+            <padding><Insets top="20" left="15" right="15" bottom="20"/></padding>
+            
+            <Text text="ADMIN MENU" style="-fx-font-size: 11; -fx-fill: #94A3B8; -fx-font-weight: bold; -fx-letter-spacing: 1;" />
+            <Separator />
+            
+            <Button text="📊 Dashboard Utama" onAction="#showDashboard" maxWidth="Infinity" alignment="BASELINE_LEFT" style="-fx-background-color: transparent; -fx-cursor: hand;" />
+            <Button text="👥 Manajemen User" onAction="#showUserManagement" maxWidth="Infinity" alignment="BASELINE_LEFT" style="-fx-background-color: transparent; -fx-cursor: hand;" />
+            <Button text="🏥 Manajemen Dokter" onAction="#showDoctorManagement" maxWidth="Infinity" alignment="BASELINE_LEFT" style="-fx-background-color: transparent; -fx-cursor: hand;" />
+            <Button text="📅 Manajemen Booking" onAction="#showBookingManagement" maxWidth="Infinity" alignment="BASELINE_LEFT" style="-fx-background-color: transparent; -fx-cursor: hand;" />
+            <Button text="💳 Manajemen Pembayaran" onAction="#showPaymentManagement" maxWidth="Infinity" alignment="BASELINE_LEFT" style="-fx-background-color: transparent; -fx-cursor: hand;" />
+            <Button text="📋 Laporan &amp; Analytics" onAction="#showReports" maxWidth="Infinity" alignment="BASELINE_LEFT" style="-fx-background-color: transparent; -fx-cursor: hand;" />
+            
+            <Separator />
+            
+            <Button text="⚙️ Pengaturan Sistem" onAction="#showSettings" maxWidth="Infinity" alignment="BASELINE_LEFT" style="-fx-background-color: transparent; -fx-cursor: hand;" />
+            <Button text="📜 Logs &amp; Audit" onAction="#showLogs" maxWidth="Infinity" alignment="BASELINE_LEFT" style="-fx-background-color: transparent; -fx-cursor: hand;" />
+            
+            <Region VBox.vgrow="ALWAYS" />
+        </VBox>
+        
+        <VBox fx:id="contentArea" spacing="20" HBox.hgrow="ALWAYS" VBox.vgrow="ALWAYS">
+            <padding><Insets top="30" right="30" bottom="30" left="30"/></padding>
+            <!-- ✅ Dynamic content akan di-load di sini oleh AdminDashboardController.loadView() -->
+        </VBox>
+    </HBox>
+</VBox>

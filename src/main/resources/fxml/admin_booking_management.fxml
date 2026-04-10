@@ -1,0 +1,69 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.text.*?>
+<?import javafx.geometry.Insets?>
+
+<!-- Admin Booking Management Content -->
+<VBox spacing="20" VBox.vgrow="ALWAYS"
+      xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="com.healthy.healthy.controller.BookingManagementController">
+    
+    <!-- Header Section -->
+    <VBox spacing="15" style="-fx-background-color: WHITE; -fx-border-radius: 8; -fx-border-color: #E2E8F0; -fx-padding: 20;">
+        <HBox spacing="20" alignment="CENTER_LEFT">
+            <Label text="📅 Manajemen Booking" style="-fx-font-size: 20; -fx-font-weight: bold; -fx-text-fill: #1E293B;" />
+            <Region HBox.hgrow="ALWAYS" />
+            <Button text="➕ Buat Booking Baru" style="-fx-font-size: 12; -fx-padding: 8 16;" />
+        </HBox>
+        <Label text="Kelola jadwal appointment dan booking dokter untuk semua pasien" style="-fx-text-fill: #64748B;" />
+    </VBox>
+    
+    <!-- Statistics Row -->
+    <HBox spacing="15">
+        <VBox spacing="5" style="-fx-background-color: #E0F2FE; -fx-border-radius: 8; -fx-padding: 15; -fx-border-color: #0369A1;" HBox.hgrow="ALWAYS">
+            <Label text="Booking Hari Ini" style="-fx-text-fill: #0369A1; -fx-font-size: 11; -fx-font-weight: bold;" />
+            <Label fx:id="lblBookingToday" text="0" style="-fx-text-fill: #0369A1; -fx-font-size: 24; -fx-font-weight: bold;" />
+        </VBox>
+        
+        <VBox spacing="5" style="-fx-background-color: #FEF3C7; -fx-border-radius: 8; -fx-padding: 15; -fx-border-color: #92400E;" HBox.hgrow="ALWAYS">
+            <Label text="Pending Approval" style="-fx-text-fill: #92400E; -fx-font-size: 11; -fx-font-weight: bold;" />
+            <Label fx:id="lblPendingApproval" text="0" style="-fx-text-fill: #92400E; -fx-font-size: 24; -fx-font-weight: bold;" />
+        </VBox>
+        
+        <VBox spacing="5" style="-fx-background-color: #F0FDF4; -fx-border-radius: 8; -fx-padding: 15; -fx-border-color: #15803D;" HBox.hgrow="ALWAYS">
+            <Label text="Selesai Bulan Ini" style="-fx-text-fill: #15803D; -fx-font-size: 11; -fx-font-weight: bold;" />
+            <Label fx:id="lblFinishedMonth" text="0" style="-fx-text-fill: #15803D; -fx-font-size: 24; -fx-font-weight: bold;" />
+        </VBox>
+    </HBox>
+    
+    <!-- Filter Section -->
+    <HBox spacing="15" style="-fx-background-color: WHITE; -fx-border-radius: 8; -fx-border-color: #E2E8F0; -fx-padding: 15;">
+        <DatePicker fx:id="dpFromDate" promptText="Dari Tanggal" />
+        <DatePicker fx:id="dpToDate" promptText="Sampai Tanggal" />
+        <ComboBox fx:id="cbStatus" promptText="Filter Status" style="-fx-min-width: 150;" />
+        <Button text="🔍 Filter" onAction="#handleFilterBooking" />
+        <Button text="🔄 Reset" onAction="#handleResetFilter" />
+        <Region HBox.hgrow="ALWAYS" />
+        <Button text="🔄 Refresh" onAction="#handleRefreshBooking" />
+    </HBox>
+    
+    <!-- Booking Table -->
+    <VBox spacing="10" style="-fx-background-color: WHITE; -fx-border-radius: 8; -fx-border-color: #E2E8F0; -fx-padding: 20;" VBox.vgrow="ALWAYS">
+        <Label text="📋 Daftar Booking" style="-fx-font-size: 14; -fx-font-weight: bold; -fx-text-fill: #1E293B;" />
+        
+        <TableView fx:id="tblBooking" prefHeight="300" VBox.vgrow="ALWAYS">
+            <columns>
+                <TableColumn fx:id="colId" text="ID" prefWidth="50" />
+                <TableColumn fx:id="colPasien" text="Pasien" prefWidth="140" />
+                <TableColumn fx:id="colDokter" text="Dokter" prefWidth="140" />
+                <TableColumn fx:id="colTanggal" text="Tanggal" prefWidth="140" />
+                <TableColumn fx:id="colAntrian" text="No. Antrian" prefWidth="80" />
+                <TableColumn fx:id="colStatus" text="Status" prefWidth="100" />
+                <TableColumn fx:id="colAksi" text="Aksi" prefWidth="200" />
+            </columns>
+        </TableView>
+    </VBox>
+    
+    <Region VBox.vgrow="ALWAYS" />
+</VBox>

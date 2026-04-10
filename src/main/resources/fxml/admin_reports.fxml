@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.chart.*?>
+<?import javafx.geometry.Insets?>
+
+<VBox spacing="20" VBox.vgrow="ALWAYS" xmlns:fx="http://javafx.com/fxml/1" 
+      style="-fx-background-color: #F8FAFC;">
+    
+    <padding><Insets top="25" right="25" bottom="25" left="25"/></padding>
+
+    <VBox spacing="10" style="-fx-background-color: WHITE; -fx-background-radius: 8; -fx-border-radius: 8; -fx-border-color: #E2E8F0; -fx-padding: 20;">
+        <HBox spacing="20" alignment="CENTER_LEFT">
+            <VBox spacing="5">
+                <Label text="📊 Laporan &amp; Analytics" style="-fx-font-size: 22; -fx-font-weight: bold; -fx-text-fill: #1E293B;" />
+                <Label text="Analisis mendalam tentang kinerja sistem, pasien, dan revenue" style="-fx-text-fill: #64748B;" />
+            </VBox>
+            <Region HBox.hgrow="ALWAYS" />
+            <HBox spacing="10">
+                <Button text="📥 Export PDF" onAction="#handleExportPDF" style="-fx-background-color: #F1F5F9; -fx-cursor: hand;" />
+                <Button text="📊 Export Excel" onAction="#handleExportExcel" style="-fx-background-color: #F1F5F9; -fx-cursor: hand;" />
+            </HBox>
+        </HBox>
+    </VBox>
+    
+    <TabPane tabClosingPolicy="UNAVAILABLE" VBox.vgrow="ALWAYS" style="-fx-background-color: transparent;">
+        <Tab text="📈 Revenue Report">
+            <VBox spacing="15" style="-fx-padding: 20;">
+                <HBox spacing="15" alignment="CENTER_LEFT">
+                    <DatePicker fx:id="dpRevenueStart" promptText="Dari Tanggal" />
+                    <DatePicker fx:id="dpRevenueEnd" promptText="Sampai Tanggal" />
+                    <Button text="Refresh Chart" onAction="#refreshRevenueChart" styleClass="btn-primary" />
+                </HBox>
+                
+                <VBox VBox.vgrow="ALWAYS" style="-fx-background-color: WHITE; -fx-background-radius: 8; -fx-border-color: #E2E8F0; -fx-padding: 15;">
+                    <LineChart fx:id="revenueChart" title="Tren Pendapatan (Rp)">
+                        <xAxis><CategoryAxis side="BOTTOM" label="Bulan/Tanggal" /></xAxis>
+                        <yAxis><NumberAxis side="LEFT" label="Total (IDR)" /></yAxis>
+                    </LineChart>
+                </VBox>
+            </VBox>
+        </Tab>
+        
+        <Tab text="👥 Patient Statistics">
+            <VBox spacing="15" style="-fx-padding: 20;">
+                <VBox VBox.vgrow="ALWAYS" style="-fx-background-color: WHITE; -fx-background-radius: 8; -fx-border-color: #E2E8F0; -fx-padding: 15;">
+                    <PieChart fx:id="patientStatusChart" title="Distribusi Status Pasien" />
+                </VBox>
+            </VBox>
+        </Tab>
+    </TabPane>
+</VBox>

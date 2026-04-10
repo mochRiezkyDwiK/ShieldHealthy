@@ -1,6 +1,7 @@
 package com.healthy.healthy.model;
 
 public enum AppointmentStatus {
-    PENDING,  // Menunggu konfirmasi
-    DONE      // Sudah selesai
+    PENDING,    // ⏳ Menunggu konfirmasi dari admin
+    CONFIRMED,  // ✅ Sudah dikonfirmasi, siap untuk jadwal janji
+    DONE        // ✔️ Janji temu sudah selesai
 }

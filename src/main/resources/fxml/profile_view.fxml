@@ -79,7 +79,8 @@
             
             <HBox spacing="12" alignment="CENTER_RIGHT">
                 <Button text="✎ Edit Profil" onAction="#handleEditProfile" styleClass="btn-primary" style="-fx-padding: 10 20;" />
-                <Button text="🔄 Reset" onAction="#handleResetForm" styleClass="btn-cancel" style="-fx-padding: 10 20;" />
+                <Button text="� Simpan" onAction="#handleSaveProfile" styleClass="btn-success" style="-fx-padding: 10 20;" />
+                <Button text="�🔄 Reset" onAction="#handleResetForm" styleClass="btn-cancel" style="-fx-padding: 10 20;" />
             </HBox>
         </VBox>
         

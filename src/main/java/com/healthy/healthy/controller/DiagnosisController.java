@@ -4,6 +4,8 @@ import com.healthy.healthy.model.Appointment;
 import com.healthy.healthy.model.User;
 import com.healthy.healthy.model.UserSession;
 import com.healthy.healthy.repository.AppointmentRepository;
+import javafx.application.Platform;
+import javafx.beans.property.SimpleStringProperty;
 import javafx.fxml.FXML;
 import javafx.scene.control.*;
 import javafx.scene.control.cell.PropertyValueFactory;
@@ -13,10 +15,6 @@ import org.springframework.stereotype.Component;
 import java.time.format.DateTimeFormatter;
 import java.util.List;
 
-/**
- * DiagnosisController mengelola tampilan riwayat diagnosa/riwayat medis
- * Menampilkan daftar appointment yang sudah selesai (status = DONE) untuk user yang login
- */
 @Component
 public class DiagnosisController {
     
@@ -26,137 +24,98 @@ public class DiagnosisController {
     @FXML private TableColumn<Appointment, String> colDokter;
     @FXML private TableColumn<Appointment, String> colDiagnosa;
     @FXML private TableColumn<Appointment, String> colStatus;
-    
     @FXML private Label lblStatus;
     
-    // ============= Repository (Dependency Injection) =============
+    // ============= Repository =============
     @Autowired
     private AppointmentRepository appointmentRepository;
     
     private static final DateTimeFormatter DATE_FORMAT = DateTimeFormatter.ofPattern("dd-MMM-yyyy HH:mm");
     
-    /**
-     * Initialize method - dipanggil otomatis saat FXML dimuat
-     * Setup TableView columns dan load data riwayat diagnosa
-     */
     @FXML
     public void initialize() {
-        System.out.println("✓ DiagnosisController initialized");
-        
-        try {
-            // ============= SETUP TABLE COLUMNS =============
-            setupTableColumns();
+        // Gunakan Platform.runLater untuk memastikan UI sudah sepenuhnya ter-render
+        Platform.runLater(() -> {
+            System.out.println("✓ DiagnosisController initialized and UI is ready");
             
-            // ============= LOAD DATA =============
-            loadDoneAppointments();
-            
-            System.out.println("✓ Diagnosis data sudah dimuat");
-            
-        } catch (Exception e) {
-            System.err.println("✗ Error saat initialize DiagnosisController: " + e.getMessage());
-            e.printStackTrace();
-            lblStatus.setText("⚠ Terjadi kesalahan saat memuat data");
-        }
+            try {
+                // Pastikan tabel tidak null sebelum setup
+                if (tableDiagnosis != null) {
+                    setupTableColumns();
+                    loadDoneAppointments();
+                } else {
+                    System.err.println("⚠ TableView is NULL. Check fx:id in FXML!");
+                }
+            } catch (Exception e) {
+                handleException("Error saat inisialisasi", e);
+            }
+        });
     }
     
-    /**
-     * Setup PropertyValueFactory untuk setiap kolom di TableView
-     * 
-     * Kolom yang ditampilkan:
-     * - Tanggal: Tanggal janji temu (format: dd-MMM-yyyy HH:mm)
-     * - Nama Dokter: Nama dokter yang menangani
-     * - Keluhan / Hasil Diagnosa: Keluhan pasien yang dicatat dan hasil diagnosa
-     * - Status: Status appointment (DONE)
-     */
     private void setupTableColumns() {
-        // Kolom Tanggal (convert dari LocalDateTime ke String dengan format)
+        // Kolom Tanggal - Format yang lebih cantik
         colTanggal.setCellValueFactory(cellData -> {
-            String tanggal = cellData.getValue().getTanggalJanji() != null ?
-                cellData.getValue().getTanggalJanji().format(DATE_FORMAT) : "-";
-            return new javafx.beans.property.SimpleStringProperty(tanggal);
+            var date = cellData.getValue().getTanggalJanji();
+            return new SimpleStringProperty(date != null ? date.format(DATE_FORMAT) : "-");
         });
         
-        // Kolom Dokter (langsung dari property)
+        // Menggunakan PropertyValueFactory untuk string sederhana
         colDokter.setCellValueFactory(new PropertyValueFactory<>("namaDokter"));
         
-        // Kolom Diagnosa (langsung dari property keluhan)
+        // Di database kamu 'keluhan' menyimpan data awal, pastikan ini sesuai
         colDiagnosa.setCellValueFactory(new PropertyValueFactory<>("keluhan"));
         
-        // Kolom Status (convert dari Enum ke String)
+        // Kolom Status - Ambil String dari Enum
         colStatus.setCellValueFactory(cellData -> {
-            String status = cellData.getValue().getStatus() != null ?
-                cellData.getValue().getStatus().toString() : "-";
-            return new javafx.beans.property.SimpleStringProperty(status);
+            var status = cellData.getValue().getStatus();
+            return new SimpleStringProperty(status != null ? status.name() : "-");
         });
     }
     
-    /**
-     * Load semua appointment dengan status DONE untuk user yang login
-     * 
-     * Langkah:
-     * 1. Ambil user yang sedang login dari UserSession.getUser()
-     * 2. Query database untuk mencari appointment dengan status = 'DONE'
-     * 3. Populate TableView dengan data
-     * 4. Update status label
-     */
     private void loadDoneAppointments() {
+        User currentUser = UserSession.getUser();
+        
+        if (currentUser == null) {
+            lblStatus.setText("⚠ Sesi berakhir. Silakan login kembali.");
+            lblStatus.setStyle("-fx-text-fill: #EF4444;"); // Beri warna merah untuk error
+            return;
+        }
+
         try {
-            // ============= AMBIL USER YANG LOGIN =============
-            User currentUser = UserSession.getUser();
+            // Memanggil query yang sudah kita rapikan di AppointmentRepository sebelumnya
+            List<Appointment> doneAppointments = appointmentRepository.findDoneAppointmentsByPasien(currentUser);
             
-            System.out.println("\n=== DEBUG: Loading Diagnosis Data ===");
-            
-            if (currentUser == null) {
-                lblStatus.setText("⚠ User belum login. Silakan login terlebih dahulu!");
-                System.out.println("User: NULL");
-                System.out.println("==================================\n");
-                return;
+            tableDiagnosis.getItems().clear();
+            if (doneAppointments != null) {
+                tableDiagnosis.getItems().addAll(doneAppointments);
             }
             
-            System.out.println("User: " + currentUser.getFullName());
-            System.out.println("User ID: " + currentUser.getId());
-            
-            // ============= QUERY DATABASE =============
-            // Cari semua appointment yang sudah DONE untuk pasien ini
-            List<Appointment> doneAppointments = 
-                appointmentRepository.findDoneAppointmentsByPasien(currentUser);
-            
-            System.out.println("Diagnosis found: " + doneAppointments.size());
-            System.out.println("==================================\n");
-            
-            // ============= POPULATE TABLE =============
-            tableDiagnosis.getItems().clear();
-            tableDiagnosis.getItems().addAll(doneAppointments);
-            
-            // ============= UPDATE STATUS LABEL =============
             updateStatusLabel(doneAppointments);
             
         } catch (Exception e) {
-            System.err.println("✗ Error saat load done appointments: " + e.getMessage());
-            e.printStackTrace();
-            lblStatus.setText("⚠ Terjadi kesalahan saat memuat data riwayat diagnosa");
+            handleException("Gagal memuat riwayat", e);
         }
     }
     
-    /**
-     * Update label status berdasarkan jumlah data riwayat diagnosa
-     * 
-     * @param appointments List appointment yang sudah loaded
-     */
     private void updateStatusLabel(List<Appointment> appointments) {
         if (appointments == null || appointments.isEmpty()) {
-            lblStatus.setText("Belum ada riwayat diagnosa. Melakukan booking dokter terlebih dahulu.");
+            lblStatus.setText("Belum ada riwayat diagnosa.");
+            lblStatus.setStyle("-fx-text-fill: #64748B;");
         } else {
             lblStatus.setText("✓ Menampilkan " + appointments.size() + " riwayat diagnosa");
+            lblStatus.setStyle("-fx-text-fill: #10B981;"); // Warna hijau sukses
+        }
+    }
+
+    private void handleException(String message, Exception e) {
+        System.err.println("✗ " + message + ": " + e.getMessage());
+        e.printStackTrace();
+        if (lblStatus != null) {
+            lblStatus.setText("⚠ " + message);
         }
     }
     
-    /**
-     * Method untuk refresh data riwayat diagnosa
-     * Bisa dipanggil dari parent class jika ada update dari view lain
-     */
     public void refreshData() {
-        System.out.println("🔄 Refreshing diagnosis data...");
         loadDoneAppointments();
     }
 }
