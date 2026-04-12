@@ -1,0 +1,167 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.*?>
+<?import javafx.scene.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<VBox xmlns:fx="http://javafx.com/fxml/1" 
+      fx:controller="com.healthy.healthy.controller.DoctorFormController"
+      prefWidth="600" 
+      prefHeight="800" 
+      spacing="10" 
+      style="-fx-padding: 20;" 
+      stylesheets="@../css/modern_style.css">
+
+    <!-- TITLE -->
+    <Label text="📋 Form Tambah Dokter Baru" 
+           style="-fx-font-size: 20; -fx-font-weight: bold; -fx-text-fill: #1e3a8a;"/>
+
+    <!-- FORM CONTENT IN SCROLL PANE -->
+    <ScrollPane fitToWidth="true" style="-fx-border-color: transparent;">
+        <VBox spacing="15" style="-fx-padding: 10;">
+
+            <!-- SECTION 1: DATA PRIBADI -->
+            <Label text="📌 Data Pribadi" 
+                   style="-fx-font-size: 14; -fx-font-weight: bold; -fx-text-fill: #374151;"/>
+
+            <!-- NAMA LENGKAP -->
+            <VBox spacing="5">
+                <Label text="Nama Lengkap *" 
+                       style="-fx-font-weight: bold; -fx-font-size: 11;"/>
+                <TextField fx:id="tfFullName" 
+                           promptText="Contoh: Dr. Budi Santoso" 
+                           style="-fx-font-size: 12; -fx-padding: 10;"/>
+                <Label text="⚠️ Isi nama lengkap dokter (minim 3 karakter)" 
+                       style="-fx-font-size: 10; -fx-text-fill: #6b7280;"/>
+            </VBox>
+
+            <!-- NOMOR IDENTITAS PROFESIONAL (SIP) -->
+            <VBox spacing="5">
+                <Label text="Nomor SIP (Surat Izin Praktek) *" 
+                       style="-fx-font-weight: bold; -fx-font-size: 11;"/>
+                <TextField fx:id="tfSipNumber" 
+                           promptText="Contoh: 546.12345/A.1/F.0/2024" 
+                           style="-fx-font-size: 12; -fx-padding: 10;"/>
+                <Label text="⚠️ SIP harus unik dan sesuai dengan izin praktek" 
+                       style="-fx-font-size: 10; -fx-text-fill: #6b7280;"/>
+            </VBox>
+
+            <!-- SPESIALISASI -->
+            <VBox spacing="5">
+                <Label text="Spesialisasi *" 
+                       style="-fx-font-weight: bold; -fx-font-size: 11;"/>
+                <ComboBox fx:id="cbSpecialization" 
+                          prefWidth="200" 
+                          style="-fx-font-size: 12; -fx-padding: 10;"/>
+                <Label text="⚠️ Pilih spesialisasi sesuai sertifikat profesional" 
+                       style="-fx-font-size: 10; -fx-text-fill: #6b7280;"/>
+            </VBox>
+
+            <!-- PENGALAMAN KERJA (TAHUN) -->
+            <VBox spacing="5">
+                <Label text="Pengalaman Kerja (Tahun)" 
+                       style="-fx-font-weight: bold; -fx-font-size: 11;"/>
+                <Spinner fx:id="spExperienceYears" 
+                         prefWidth="200" 
+                         style="-fx-font-size: 12;"/>
+                <Label text="⚠️ Masukkan tahun pengalaman praktek dokter" 
+                       style="-fx-font-size: 10; -fx-text-fill: #6b7280;"/>
+            </VBox>
+
+            <!-- NOMOR TELEPON -->
+            <VBox spacing="5">
+                <Label text="Nomor Telepon / WhatsApp" 
+                       style="-fx-font-weight: bold; -fx-font-size: 11;"/>
+                <TextField fx:id="tfPhoneNumber" 
+                           promptText="Contoh: +62812345678" 
+                           style="-fx-font-size: 12; -fx-padding: 10;"/>
+                <Label text="⚠️ Nomor kontak untuk komunikasi dengan pasien" 
+                       style="-fx-font-size: 10; -fx-text-fill: #6b7280;"/>
+            </VBox>
+
+            <!-- SEPARATOR -->
+            <Separator style="-fx-padding: 10 0;"/>
+
+            <!-- SECTION 2: AKUN SISTEM -->
+            <Label text="🔐 Akun Sistem" 
+                   style="-fx-font-size: 14; -fx-font-weight: bold; -fx-text-fill: #374151;"/>
+
+            <!-- USERNAME -->
+            <VBox spacing="5">
+                <Label text="Username *" 
+                       style="-fx-font-weight: bold; -fx-font-size: 11;"/>
+                <TextField fx:id="tfUsername" 
+                           promptText="Contoh: dr_budi_santoso" 
+                           style="-fx-font-size: 12; -fx-padding: 10;"/>
+                <Label text="⚠️ Username unik yang digunakan untuk login system" 
+                       style="-fx-font-size: 10; -fx-text-fill: #6b7280;"/>
+            </VBox>
+
+            <!-- PASSWORD -->
+            <VBox spacing="5">
+                <Label text="Password *" 
+                       style="-fx-font-weight: bold; -fx-font-size: 11;"/>
+                <PasswordField fx:id="pfPassword" 
+                               promptText="Minimal 3 karakter" 
+                               style="-fx-font-size: 12; -fx-padding: 10;"/>
+                <Label text="⚠️ Gunakan password yang kuat (min 3 karakter)" 
+                       style="-fx-font-size: 10; -fx-text-fill: #6b7280;"/>
+            </VBox>
+
+            <!-- KONFIRMASI PASSWORD -->
+            <VBox spacing="5">
+                <Label text="Konfirmasi Password *" 
+                       style="-fx-font-weight: bold; -fx-font-size: 11;"/>
+                <PasswordField fx:id="pfPasswordConfirm" 
+                               promptText="Ketik ulang password" 
+                               style="-fx-font-size: 12; -fx-padding: 10;"/>
+                <Label text="⚠️ Password harus sama dengan password di atas" 
+                       style="-fx-font-size: 10; -fx-text-fill: #6b7280;"/>
+            </VBox>
+
+            <!-- SEPARATOR -->
+            <Separator style="-fx-padding: 10 0;"/>
+
+            <!-- SECTION 3: STATUS -->
+            <Label text="📊 Status Kerja" 
+                   style="-fx-font-size: 14; -fx-font-weight: bold; -fx-text-fill: #374151;"/>
+
+            <!-- STATUS -->
+            <VBox spacing="5">
+                <Label text="Status Dokter *" 
+                       style="-fx-font-weight: bold; -fx-font-size: 11;"/>
+                <ComboBox fx:id="cbStatus" 
+                          prefWidth="200" 
+                          style="-fx-font-size: 12; -fx-padding: 10;"/>
+                <Label text="⚠️ ACTIVE = Dokter aktif melayani, INACTIVE = Cuti/Tidak aktif" 
+                       style="-fx-font-size: 10; -fx-text-fill: #6b7280;"/>
+            </VBox>
+
+            <!-- SPACE FOR BUTTONS (BOTTOM) -->
+            <Region VBox.vgrow="ALWAYS"/>
+
+        </VBox>
+    </ScrollPane>
+
+    <!-- BUTTON SECTION (FIXED AT BOTTOM) -->
+    <Separator style="-fx-padding: 0;"/>
+    
+    <HBox spacing="10" 
+          alignment="CENTER_RIGHT" 
+          style="-fx-padding: 10 0 0 0;">
+        
+        <Button fx:id="btnCancel" 
+                text="❌ Batal" 
+                prefWidth="120" 
+                prefHeight="40" 
+                style="-fx-font-size: 12; -fx-font-weight: bold; -fx-text-fill: white; -fx-background-color: #6b7280; -fx-padding: 10; -fx-border-radius: 5; -fx-background-radius: 5; -fx-cursor: hand;"/>
+        
+        <Button fx:id="btnSave" 
+                text="✅ Simpan Dokter" 
+                prefWidth="180" 
+                prefHeight="40" 
+                style="-fx-font-size: 12; -fx-font-weight: bold; -fx-text-fill: white; -fx-background-color: #10b981; -fx-padding: 10; -fx-border-radius: 5; -fx-background-radius: 5; -fx-cursor: hand;"/>
+    </HBox>
+
+</VBox>

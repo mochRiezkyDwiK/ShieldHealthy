@@ -14,6 +14,8 @@
             <Label text="🛡️ Shield Health Admin Panel" style="-fx-font-size: 20; -fx-font-weight: bold; -fx-text-fill: #1E293B;" />
         </VBox>
         
+        <Label fx:id="lblTime" text="00:00:00" style="-fx-font-weight: normal; -fx-text-fill: #94A3B8;" />
+        
         <VBox spacing="3" alignment="CENTER_RIGHT">
             <Label fx:id="lblAdminName" text="Admin" style="-fx-font-weight: bold; -fx-text-fill: #1E293B;" />
             <Label fx:id="lblAdminRole" text="Administrator" style="-fx-font-size: 11; -fx-text-fill: #64748B;" />

@@ -42,6 +42,19 @@ public class User {
     @Column(name = "medical_notes", columnDefinition = "TEXT")
     private String medicalNotes; // Catatan kesehatan lainnya
     
+    // ============= Doctor Fields =============
+    @Column(name = "specialization")
+    private String specialization; // Spesialisasi dokter: Umum, Gigi, Spesialis Anak, dll
+    
+    @Column(name = "sip_number")
+    private String sipNumber; // Nomor SIP (Surat Izin Praktik)
+    
+    @Column(name = "status")
+    private String status; // ACTIVE, INACTIVE
+    
+    @Column(name = "experience_years")
+    private Integer experienceYears; // Tahun pengalaman praktek
+    
     // Getter & Setter (Wajib ada biar Spring bisa baca datanya)
     public Long getId() { return id; }
     public void setId(Long id) { this.id = id; }
@@ -80,4 +93,17 @@ public class User {
     
     public String getMedicalNotes() { return medicalNotes; }
     public void setMedicalNotes(String medicalNotes) { this.medicalNotes = medicalNotes; }
+    
+    // ============= Doctor Fields Getters & Setters =============
+    public String getSpecialization() { return specialization; }
+    public void setSpecialization(String specialization) { this.specialization = specialization; }
+    
+    public String getSipNumber() { return sipNumber; }
+    public void setSipNumber(String sipNumber) { this.sipNumber = sipNumber; }
+    
+    public String getStatus() { return status; }
+    public void setStatus(String status) { this.status = status; }
+    
+    public Integer getExperienceYears() { return experienceYears; }
+    public void setExperienceYears(Integer experienceYears) { this.experienceYears = experienceYears; }
 }

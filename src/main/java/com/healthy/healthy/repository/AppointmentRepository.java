@@ -103,4 +103,40 @@ public interface AppointmentRepository extends JpaRepository<Appointment, Long> 
            "ORDER BY a.tanggalJanji DESC")
     List<Appointment> searchAppointmentsByKeywordAndStatus(@Param("keyword") String keyword,
                                                            @Param("status") AppointmentStatus status);
+
+    // =========================================================================
+    // 6. CONVENIENCE METHODS UNTUK CONTROLLER
+    // =========================================================================
+
+    /**
+     * ✅ Convenience method untuk DiagnosisController
+     * Cari appointment yang sudah DONE (selesai) untuk pasien tertentu
+     */
+    default List<Appointment> findDoneAppointmentsByPasien(User pasien) {
+        return findAppointmentsByStatus(pasien, AppointmentStatus.DONE);
+    }
+
+    /**
+     * ✅ Convenience method untuk PaymentController
+     * Cari appointment yang status pembayaran UNPAID untuk pasien tertentu
+     */
+    @Query("SELECT a FROM Appointment a " +
+           "WHERE a.pasien = :pasien AND a.paymentStatus = 'UNPAID' " +
+           "ORDER BY a.tanggalJanji DESC")
+    List<Appointment> findUnpaidAppointmentsByPasien(@Param("pasien") User pasien);
+
+    // =========================================================================
+    // 7. QUEUE NUMBER GENERATION (BookingManagementController)
+    // =========================================================================
+
+    /**
+     * ✅ Find all confirmed appointments for a specific date
+     * Used for generating next queue number
+     */
+    @Query("SELECT a FROM Appointment a " +
+           "WHERE CAST(a.tanggalJanji AS DATE) = :date " +
+           "AND a.status = :status " +
+           "ORDER BY a.nomorAntrean ASC")
+    List<Appointment> findByTanggalJanjiAndStatus(@Param("date") LocalDate date, 
+                                                  @Param("status") AppointmentStatus status);
 }

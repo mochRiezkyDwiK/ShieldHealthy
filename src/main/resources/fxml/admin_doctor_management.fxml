@@ -6,14 +6,15 @@
 
 <!-- Admin Doctor Management Content -->
 <VBox spacing="20" VBox.vgrow="ALWAYS"
-      xmlns:fx="http://javafx.com/fxml/1">
+      xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="com.healthy.healthy.controller.AdminDoctorController">
     
     <!-- Header Section -->
     <VBox spacing="15" style="-fx-background-color: WHITE; -fx-border-radius: 8; -fx-border-color: #E2E8F0; -fx-padding: 20;">
         <HBox spacing="20" alignment="CENTER_LEFT">
             <Label text="🏥 Manajemen Dokter" style="-fx-font-size: 20; -fx-font-weight: bold; -fx-text-fill: #1E293B;" />
             <Region HBox.hgrow="ALWAYS" />
-            <Button text="➕ Tambah Dokter" style="-fx-font-size: 12; -fx-padding: 8 16;" />
+            <Button fx:id="btnAddNewDoctor" text="➕ Tambah Dokter" style="-fx-font-size: 12; -fx-padding: 8 16;" />
         </HBox>
         <Label text="Kelola informasi dokter, jadwal praktik, dan spesialisasi" style="-fx-text-fill: #64748B;" />
     </VBox>
@@ -22,41 +23,45 @@
     <HBox spacing="15">
         <VBox spacing="5" style="-fx-background-color: #E0F2FE; -fx-border-radius: 8; -fx-padding: 15; -fx-border-color: #0369A1;" HBox.hgrow="ALWAYS">
             <Label text="Total Dokter" style="-fx-text-fill: #0369A1; -fx-font-size: 11; -fx-font-weight: bold;" />
-            <Label text="156" style="-fx-text-fill: #0369A1; -fx-font-size: 24; -fx-font-weight: bold;" />
+            <Label fx:id="lblTotalDoctor" text="0" style="-fx-text-fill: #0369A1; -fx-font-size: 24; -fx-font-weight: bold;" />
         </VBox>
         
         <VBox spacing="5" style="-fx-background-color: #F0FDF4; -fx-border-radius: 8; -fx-padding: 15; -fx-border-color: #15803D;" HBox.hgrow="ALWAYS">
             <Label text="Dokter Aktif" style="-fx-text-fill: #15803D; -fx-font-size: 11; -fx-font-weight: bold;" />
-            <Label text="142" style="-fx-text-fill: #15803D; -fx-font-size: 24; -fx-font-weight: bold;" />
+            <Label fx:id="lblActiveDoctor" text="0" style="-fx-text-fill: #15803D; -fx-font-size: 24; -fx-font-weight: bold;" />
         </VBox>
         
         <VBox spacing="5" style="-fx-background-color: #FEE2E2; -fx-border-radius: 8; -fx-padding: 15; -fx-border-color: #DC2626;" HBox.hgrow="ALWAYS">
             <Label text="Tidak Aktif" style="-fx-text-fill: #DC2626; -fx-font-size: 11; -fx-font-weight: bold;" />
-            <Label text="14" style="-fx-text-fill: #DC2626; -fx-font-size: 24; -fx-font-weight: bold;" />
+            <Label fx:id="lblInactiveDoctor" text="0" style="-fx-text-fill: #DC2626; -fx-font-size: 24; -fx-font-weight: bold;" />
         </VBox>
     </HBox>
     
     <!-- Filter Section -->
     <HBox spacing="15" style="-fx-background-color: WHITE; -fx-border-radius: 8; -fx-border-color: #E2E8F0; -fx-padding: 15;">
-        <TextField promptText="Cari nama dokter..." HBox.hgrow="ALWAYS" />
-        <ComboBox promptText="Filter Spesialisasi" style="-fx-min-width: 150;" />
-        <ComboBox promptText="Status" style="-fx-min-width: 120;" />
+        <TextField fx:id="tfSearchDoctor" promptText="Cari nama dokter..." HBox.hgrow="ALWAYS" />
+        <ComboBox fx:id="cbFilterSpecialization" promptText="Filter Spesialisasi" style="-fx-min-width: 150;" />
+        <ComboBox fx:id="cbFilterStatus" promptText="Status" style="-fx-min-width: 120;" />
         <Button text="🔍 Cari" />
     </HBox>
     
     <!-- Doctor Table -->
     <VBox spacing="10" style="-fx-background-color: WHITE; -fx-border-radius: 8; -fx-border-color: #E2E8F0; -fx-padding: 20;" VBox.vgrow="ALWAYS">
-        <Label text="📋 Daftar Dokter" style="-fx-font-size: 14; -fx-font-weight: bold; -fx-text-fill: #1E293B;" />
+        <HBox spacing="10" alignment="CENTER_LEFT">
+            <Label text="📋 Daftar Dokter (" style="-fx-font-size: 14; -fx-font-weight: bold; -fx-text-fill: #1E293B;" />
+            <Label fx:id="lblDoctorCount" text="0" style="-fx-font-size: 14; -fx-font-weight: bold; -fx-text-fill: #0369A1;" />
+            <Label text=")" style="-fx-font-size: 14; -fx-font-weight: bold; -fx-text-fill: #1E293B;" />
+        </HBox>
         
-        <TableView prefHeight="300" VBox.vgrow="ALWAYS">
+        <TableView fx:id="tableDoctor" prefHeight="300" VBox.vgrow="ALWAYS">
             <columns>
-                <TableColumn text="ID" prefWidth="50" />
-                <TableColumn text="Nama Dokter" prefWidth="150" />
-                <TableColumn text="Spesialisasi" prefWidth="140" />
-                <TableColumn text="Email" prefWidth="140" />
-                <TableColumn text="No. SIP" prefWidth="100" />
-                <TableColumn text="Status" prefWidth="100" />
-                <TableColumn text="Aksi" prefWidth="100" />
+                <TableColumn fx:id="colId" text="ID" prefWidth="50" />
+                <TableColumn fx:id="colNama" text="Nama Dokter" prefWidth="150" />
+                <TableColumn fx:id="colSpecialization" text="Spesialisasi" prefWidth="140" />
+                <TableColumn fx:id="colSipNumber" text="No. SIP" prefWidth="120" />
+                <TableColumn fx:id="colStatus" text="Status" prefWidth="100" />
+                <TableColumn fx:id="colExperience" text="Pengalaman (Thn)" prefWidth="100" />
+                <TableColumn fx:id="colAksi" text="Aksi" prefWidth="100" />
             </columns>
             <items>
                 <!-- Data akan diisi dari database -->
@@ -66,9 +71,9 @@
     
     <!-- Pagination -->
     <HBox spacing="15" alignment="CENTER" style="-fx-padding: 10;">
-        <Label text="Menampilkan 1-10 dari 156 dokter" />
+        <Label text="Data Dokter dari Database" />
         <Region HBox.hgrow="ALWAYS" />
-        <Pagination pageCount="16" prefWidth="300" />
+        <Pagination fx:id="pagination" pageCount="1" prefWidth="300" />
     </HBox>
     
     <Region VBox.vgrow="ALWAYS" />

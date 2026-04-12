@@ -4,25 +4,26 @@
 <?import javafx.scene.text.*?>
 <?import javafx.geometry.Insets?>
 
-<!-- Admin User Management Content -->
+<!-- ✅ Admin User Management Content - Database Synchronized -->
 <VBox spacing="20" VBox.vgrow="ALWAYS"
-      xmlns:fx="http://javafx.com/fxml/1">
+      xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="com.healthy.healthy.controller.AdminUserManagementController">
     
     <!-- Header Section -->
     <VBox spacing="15" style="-fx-background-color: WHITE; -fx-border-radius: 8; -fx-border-color: #E2E8F0; -fx-padding: 20;">
         <HBox spacing="20" alignment="CENTER_LEFT">
             <Label text="👥 Manajemen User" style="-fx-font-size: 20; -fx-font-weight: bold; -fx-text-fill: #1E293B;" />
             <Region HBox.hgrow="ALWAYS" />
-            <Button text="➕ Tambah User Baru" style="-fx-font-size: 12; -fx-padding: 8 16;" />
+            <Button fx:id="btnAddNewUser" text="➕ Tambah User Baru" style="-fx-font-size: 12; -fx-padding: 8 16; -fx-cursor: hand;" />
         </HBox>
         <Label text="Kelola semua pengguna sistem Shield Health termasuk pasien, dokter, dan staff" style="-fx-text-fill: #64748B;" />
     </VBox>
     
     <!-- Filter Section -->
     <HBox spacing="15" style="-fx-background-color: WHITE; -fx-border-radius: 8; -fx-border-color: #E2E8F0; -fx-padding: 15;">
-        <TextField promptText="Cari nama atau username..." HBox.hgrow="ALWAYS" />
-        <ComboBox promptText="Filter Role" style="-fx-min-width: 150;" />
-        <ComboBox promptText="Status" style="-fx-min-width: 120;" />
+        <TextField fx:id="tfSearchUser" promptText="Cari nama atau username..." HBox.hgrow="ALWAYS" />
+        <ComboBox fx:id="cbFilterRole" promptText="Filter Role" style="-fx-min-width: 150;" />
+        <ComboBox fx:id="cbFilterStatus" promptText="Status" style="-fx-min-width: 120;" />
         <Button text="🔍 Cari" />
         <Button text="🔄 Reset" />
     </HBox>
@@ -31,27 +32,27 @@
     <VBox spacing="10" style="-fx-background-color: WHITE; -fx-border-radius: 8; -fx-border-color: #E2E8F0; -fx-padding: 20;" VBox.vgrow="ALWAYS">
         <Label text="📋 Daftar User" style="-fx-font-size: 14; -fx-font-weight: bold; -fx-text-fill: #1E293B;" />
         
-        <TableView prefHeight="300" VBox.vgrow="ALWAYS">
+        <TableView fx:id="tableUser" prefHeight="300" VBox.vgrow="ALWAYS">
             <columns>
-                <TableColumn text="ID" prefWidth="50" />
-                <TableColumn text="Nama" prefWidth="150" />
-                <TableColumn text="Username" prefWidth="120" />
-                <TableColumn text="Email" prefWidth="180" />
-                <TableColumn text="Role" prefWidth="100" />
-                <TableColumn text="Status" prefWidth="80" />
-                <TableColumn text="Aksi" prefWidth="100" />
+                <TableColumn fx:id="colId" text="ID" prefWidth="50" />
+                <TableColumn fx:id="colNama" text="Nama" prefWidth="150" />
+                <TableColumn fx:id="colUsername" text="Username" prefWidth="120" />
+                <TableColumn fx:id="colEmail" text="Email/Phone" prefWidth="180" />
+                <TableColumn fx:id="colRole" text="Role" prefWidth="100" />
+                <TableColumn fx:id="colStatus" text="Status" prefWidth="80" />
+                <TableColumn fx:id="colAksi" text="Aksi" prefWidth="100" />
             </columns>
             <items>
-                <!-- Data akan diisi dari database -->
+                <!-- Data akan diisi otomatis dari loadUserData() via database -->
             </items>
         </TableView>
     </VBox>
     
     <!-- Pagination -->
     <HBox spacing="15" alignment="CENTER" style="-fx-padding: 10;">
-        <Label text="Menampilkan 1-10 dari 1245 user" />
+        <Label fx:id="lblUserCount" text="Menampilkan 1-10 dari 1245 user" />
         <Region HBox.hgrow="ALWAYS" />
-        <Pagination pageCount="125" prefWidth="300" />
+        <Pagination fx:id="pagination" pageCount="125" prefWidth="300" />
     </HBox>
     
     <Region VBox.vgrow="ALWAYS" />

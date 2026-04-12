@@ -10,14 +10,22 @@ import javafx.beans.property.SimpleStringProperty;
 import javafx.fxml.FXML;
 import javafx.scene.control.*;
 import javafx.scene.control.cell.PropertyValueFactory;
-import org.springframework.beans.factory.annotation.Autowired;
+import javafx.geometry.Pos;
+import javafx.scene.layout.HBox;
 import org.springframework.stereotype.Component;
 
 import java.time.format.DateTimeFormatter;
 import java.util.List;
 
+/**
+ * ✅ PaymentController - Constructor Injection (recommended by SonarQube)
+ * Menampilkan tagihan yang belum dibayar dan detail pembayaran pasien
+ */
 @Component
 public class PaymentController {
+    
+    // ============= Repository (Constructor Injection) =============
+    private final AppointmentRepository appointmentRepository;
     
     @FXML private TableView<Appointment> tablePayment;
     @FXML private TableColumn<Appointment, String> colTanggal;
@@ -29,10 +37,12 @@ public class PaymentController {
     @FXML private Label lblTotalTagihan;
     @FXML private Label lblKeterangan;
     
-    @Autowired
-    private AppointmentRepository appointmentRepository;
-    
     private static final DateTimeFormatter DATE_FORMAT = DateTimeFormatter.ofPattern("dd-MMM-yyyy HH:mm");
+    
+    // ============= Constructor Injection =============
+    public PaymentController(AppointmentRepository appointmentRepository) {
+        this.appointmentRepository = appointmentRepository;
+    }
     
     @FXML
     public void initialize() {
@@ -41,11 +51,14 @@ public class PaymentController {
             System.out.println("✓ PaymentController initialized and UI is ready");
             
             try {
-                if (tablePayment != null) {
+                if (tablePayment != null && lblTotalTagihan != null && lblKeterangan != null) {
                     setupTableColumns();
                     loadUnpaidAppointments();
                 } else {
-                    System.err.println("⚠ TableView tablePayment is NULL. Check fx:id in FXML!");
+                    System.err.println("⚠ Some FXML components are NULL. Check fx:id in FXML!");
+                    if (lblKeterangan != null) {
+                        lblKeterangan.setText("⚠ Error: UI components tidak lengkap");
+                    }
                 }
             } catch (Exception e) {
                 System.err.println("✗ Error saat initialize PaymentController: " + e.getMessage());
@@ -110,7 +123,8 @@ public class PaymentController {
         }
         
         try {
-            // Mengambil data dari repository yang sudah kita perbaiki query-nya
+            // ✅ Memanggil method convenience dari AppointmentRepository
+            // Method ini mengabstraksi @Query yang mencari appointment dengan paymentStatus = UNPAID
             List<Appointment> unpaidAppointments = appointmentRepository.findUnpaidAppointmentsByPasien(currentUser);
             
             tablePayment.getItems().clear();

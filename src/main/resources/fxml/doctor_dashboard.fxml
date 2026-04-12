@@ -1,0 +1,192 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.text.*?>
+<?import javafx.geometry.Insets?>
+
+<!-- ✅ Doctor Dashboard - Professional Design (Synchronized with Admin) -->
+<VBox spacing="0" style="-fx-background-color: #F8FAFC;" VBox.vgrow="ALWAYS"
+      xmlns:fx="http://javafx.com/fxml/1" 
+      fx:controller="com.healthy.healthy.controller.DoctorDashboardController">
+    
+    <!-- ========== HEADER SECTION ========== -->
+    <HBox spacing="20" alignment="CENTER_RIGHT" style="-fx-background-color: white; -fx-border-color: #E2E8F0; -fx-border-width: 0 0 1 0;">
+        <padding><Insets top="15" right="30" bottom="15" left="30"/></padding>
+        
+        <VBox HBox.hgrow="ALWAYS" spacing="5">
+            <Label fx:id="lblWelcome" text="👨‍⚕️ Selamat Datang Kembali, Dr. Nama" 
+                   style="-fx-font-size: 18; -fx-font-weight: bold; -fx-text-fill: #1E293B;" />
+            <HBox spacing="20">
+                <Label fx:id="lblDate" text="📅 Kamis, 10 April 2026" style="-fx-font-size: 12; -fx-text-fill: #64748B;" />
+                <Label fx:id="lblTime" text="🕐 10:30:45" style="-fx-font-size: 12; -fx-text-fill: #64748B;" />
+            </HBox>
+        </VBox>
+        
+        <VBox spacing="3" alignment="CENTER_RIGHT">
+            <Label fx:id="lblDoctorName" text="Dr. Nama" style="-fx-font-weight: bold; -fx-text-fill: #1E293B;" />
+            <Label fx:id="lblDoctorRole" text="Dokter Umum" style="-fx-font-size: 11; -fx-text-fill: #64748B;" />
+        </VBox>
+        
+        <Button text="🚪 Logout" onAction="#handleLogout" 
+                style="-fx-background-color: #FEE2E2; -fx-text-fill: #EF4444; -fx-cursor: hand; -fx-font-weight: bold;" />
+    </HBox>
+    
+    <!-- ========== MAIN CONTENT AREA ========== -->
+    <HBox spacing="0" VBox.vgrow="ALWAYS">
+        
+        <!-- ===== SIDEBAR MENU ===== -->
+        <VBox fx:id="sidebar" spacing="8" minWidth="220" prefWidth="220" style="-fx-background-color: white; -fx-border-color: #E2E8F0; -fx-border-width: 0 1 0 0;">
+            <padding><Insets top="20" left="15" right="15" bottom="20"/></padding>
+            
+            <Text text="DOKTER MENU" style="-fx-font-size: 11; -fx-fill: #94A3B8; -fx-font-weight: bold; -fx-letter-spacing: 1;" />
+            <Separator />
+            
+            <Button text="📋 Antrean Pasien" onAction="#showAntreToday" maxWidth="Infinity" alignment="BASELINE_LEFT" 
+                    style="-fx-background-color: transparent; -fx-cursor: hand; -fx-font-size: 13;" />
+            <Button text="📊 Statistik Pasien" onAction="#showStatistik" maxWidth="Infinity" alignment="BASELINE_LEFT" 
+                    style="-fx-background-color: transparent; -fx-cursor: hand; -fx-font-size: 13;" />
+            <Button text="📁 Riwayat Medis" onAction="#showRiwayatMedis" maxWidth="Infinity" alignment="BASELINE_LEFT" 
+                    style="-fx-background-color: transparent; -fx-cursor: hand; -fx-font-size: 13;" />
+            
+            <Separator />
+            
+            <Button text="⚙️ Pengaturan Profil" onAction="#showSettings" maxWidth="Infinity" alignment="BASELINE_LEFT" 
+                    style="-fx-background-color: transparent; -fx-cursor: hand; -fx-font-size: 13;" />
+            
+            <Region VBox.vgrow="ALWAYS" />
+        </VBox>
+        
+        <!-- ===== MAIN CONTENT AREA ===== -->
+        <VBox fx:id="contentArea" spacing="20" HBox.hgrow="ALWAYS" VBox.vgrow="ALWAYS">
+            <padding><Insets top="30" right="30" bottom="30" left="30"/></padding>
+            
+            <!-- ===== HEADER ===== -->
+            <VBox spacing="12">
+                <HBox spacing="20" alignment="CENTER_LEFT">
+                    <Label text="📋 Antrean Pasien &amp; Manajemen Diagnosa" style="-fx-font-size: 20; -fx-font-weight: bold; -fx-text-fill: #1E293B;" />
+                    <Region HBox.hgrow="ALWAYS" />
+                    <Button fx:id="btnRefresh" text="🔄 Refresh" onAction="#handleRefresh" 
+                            style="-fx-background-color: #3B82F6; -fx-text-fill: white; -fx-padding: 8 16; -fx-cursor: hand; -fx-font-weight: bold;" />
+                </HBox>
+                
+                <!-- Stat Cards: 3 Columns -->
+                <HBox spacing="15">
+                    <!-- Card 1: Antrean Pasien -->
+                    <VBox spacing="8" style="-fx-background-color: #E0F2FE; -fx-border-radius: 8; -fx-padding: 20; -fx-border-color: #0369A1;" HBox.hgrow="ALWAYS">
+                        <Label text="📊 Antrean Saat Ini" style="-fx-text-fill: #0369A1; -fx-font-size: 11; -fx-font-weight: bold;" />
+                        <Label fx:id="lblAntreAntrean" text="0" style="-fx-text-fill: #0369A1; -fx-font-size: 36; -fx-font-weight: bold;" />
+                        <Label text="Pasien menunggu periksa" style="-fx-text-fill: #0369A1; -fx-font-size: 10;" />
+                    </VBox>
+
+                    <!-- Card 2: Pasien Selesai Hari Ini -->
+                    <VBox spacing="8" style="-fx-background-color: #F0FDF4; -fx-border-radius: 8; -fx-padding: 20; -fx-border-color: #15803D;" HBox.hgrow="ALWAYS">
+                        <Label text="✅ Selesai Hari Ini" style="-fx-text-fill: #15803D; -fx-font-size: 11; -fx-font-weight: bold;" />
+                        <Label fx:id="lblPasienSelesai" text="0" style="-fx-text-fill: #15803D; -fx-font-size: 36; -fx-font-weight: bold;" />
+                        <Label text="Pasien telah diperiksa" style="-fx-text-fill: #15803D; -fx-font-size: 10;" />
+                    </VBox>
+
+                    <!-- Card 3: Total Konsultasi -->
+                    <VBox spacing="8" style="-fx-background-color: #FEF3C7; -fx-border-radius: 8; -fx-padding: 20; -fx-border-color: #92400E;" HBox.hgrow="ALWAYS">
+                        <Label text="📈 Total Konsultasi" style="-fx-text-fill: #92400E; -fx-font-size: 11; -fx-font-weight: bold;" />
+                        <Label fx:id="lblTotalKonsultasi" text="0" style="-fx-text-fill: #92400E; -fx-font-size: 36; -fx-font-weight: bold;" />
+                        <Label text="Semua data konsultasi" style="-fx-text-fill: #92400E; -fx-font-size: 10;" />
+                    </VBox>
+                </HBox>
+            </VBox>
+            
+            <!-- ===== MAIN CONTAINER (Table + Side Panel) ===== -->
+            <HBox spacing="20" HBox.hgrow="ALWAYS" VBox.vgrow="ALWAYS">
+                
+                <!-- ===== LEFT: TABLE SECTION ===== -->
+                <VBox spacing="15" HBox.hgrow="ALWAYS" VBox.vgrow="ALWAYS" style="-fx-border-color: #E2E8F0; -fx-border-width: 1;">
+                    <padding><Insets top="20" right="20" bottom="20" left="20"/></padding>
+                    
+                    <!-- Search Bar -->
+                    <VBox spacing="10">
+                        <Label text="🔍 Cari Pasien" style="-fx-font-size: 12; -fx-font-weight: bold; -fx-text-fill: #334155;" />
+                        <HBox spacing="10">
+                            <TextField fx:id="txtSearch" promptText="Ketik nama pasien untuk mencari..." HBox.hgrow="ALWAYS"
+                                      style="-fx-padding: 10; -fx-font-size: 12; -fx-border-radius: 4; -fx-border-color: #CBD5E1;" />
+                            <Button fx:id="btnClearSearch" text="✕ Bersihkan" onAction="#handleClearSearch"
+                                   style="-fx-background-color: #F1F5F9; -fx-padding: 8 12; -fx-cursor: hand;" />
+                        </HBox>
+                    </VBox>
+                    
+                    <!-- Table: Daftar Antrean -->
+                    <VBox spacing="10" VBox.vgrow="ALWAYS">
+                        <Label text="📋 Daftar Antrean Pasien" style="-fx-font-size: 13; -fx-font-weight: bold; -fx-text-fill: #1E293B;" />
+                        
+                        <TableView fx:id="tblPasien" VBox.vgrow="ALWAYS">
+                            <columns>
+                                <TableColumn fx:id="colNo" text="No." prefWidth="50" />
+                                <TableColumn fx:id="colPasien" text="Nama Pasien" prefWidth="150" />
+                                <TableColumn fx:id="colJam" text="Jam Janji" prefWidth="140" />
+                                <TableColumn fx:id="colKeluhan" text="Keluhan" prefWidth="180" />
+                                <TableColumn fx:id="colStatus" text="Status" prefWidth="100" />
+                                <TableColumn fx:id="colAksi" text="Aksi" prefWidth="110" />
+                            </columns>
+                        </TableView>
+                        
+                        <Label text="💡 Klik pasien di tabel untuk melihat detail. Klik 'Periksa' untuk input diagnosa." 
+                               style="-fx-font-size: 10; -fx-text-fill: #64748B;" />
+                    </VBox>
+                </VBox>
+                
+                <!-- ===== RIGHT: SIDE PANEL (Detail Pasien) ===== -->
+                <VBox fx:id="sidePanelDetail" spacing="15" minWidth="300" prefWidth="300" 
+                      style="-fx-background-color: #F8FAFC; -fx-border-color: #E2E8F0; -fx-border-width: 1;">
+                    <padding><Insets top="20" right="20" bottom="20" left="20"/></padding>
+                    
+                    <Label text="📋 Detail Pasien" style="-fx-font-size: 14; -fx-font-weight: bold; -fx-text-fill: #1E293B;" />
+                    <Separator />
+                    
+                    <!-- Placeholder Info -->
+                    <VBox fx:id="panelNoSelection" spacing="10" alignment="CENTER">
+                        <Label text="👈 Pilih pasien dari tabel" style="-fx-font-size: 12; -fx-text-fill: #94A3B8; -fx-font-weight: bold;" />
+                        <Label text="untuk melihat detail kesehatan" style="-fx-font-size: 11; -fx-text-fill: #CBD5E1; -fx-text-alignment: center;" wrapText="true" />
+                    </VBox>
+                    
+                    <!-- Patient Detail Info (Initially Hidden) -->
+                    <VBox fx:id="panelPatientInfo" spacing="12" style="-fx-background-color: white; -fx-border-radius: 8; -fx-padding: 15; -fx-border-color: #E2E8F0; -fx-border-width: 1;" managed="false" visible="false">
+                        
+                        <!-- Patient Name -->
+                        <VBox spacing="4">
+                            <Label text="👤 Nama Pasien" style="-fx-font-size: 10; -fx-font-weight: bold; -fx-text-fill: #64748B;" />
+                            <Label fx:id="lblPanelNama" text="-" style="-fx-font-size: 12; -fx-text-fill: #1E293B;" />
+                        </VBox>
+                        
+                        <Separator />
+                        
+                        <!-- Usia -->
+                        <VBox spacing="4">
+                            <Label text="📅 Usia" style="-fx-font-size: 10; -fx-font-weight: bold; -fx-text-fill: #64748B;" />
+                            <Label fx:id="lblPanelUsia" text="-" style="-fx-font-size: 12; -fx-text-fill: #1E293B;" />
+                        </VBox>
+                        
+                        <!-- Golongan Darah -->
+                        <VBox spacing="4">
+                            <Label text="🩸 Golongan Darah" style="-fx-font-size: 10; -fx-font-weight: bold; -fx-text-fill: #64748B;" />
+                            <Label fx:id="lblPanelGoldar" text="-" style="-fx-font-size: 12; -fx-text-fill: #1E293B; -fx-font-weight: bold;" />
+                        </VBox>
+                        
+                        <!-- Alergi -->
+                        <VBox spacing="4">
+                            <Label text="⚠️ Alergi" style="-fx-font-size: 10; -fx-font-weight: bold; -fx-text-fill: #64748B;" />
+                            <TextArea fx:id="txtAreaAlergi" wrapText="true" prefRowCount="4" editable="false"
+                                     style="-fx-control-inner-background: #F8FAFC; -fx-font-size: 11; -fx-text-fill: #1E293B;" />
+                        </VBox>
+                        
+                        <Separator />
+                        
+                        <!-- Catatan Medis Terakhir (ReadOnly) -->
+                        <VBox spacing="4" VBox.vgrow="ALWAYS">
+                            <Label text="📝 Catatan Medis Terbaru" style="-fx-font-size: 10; -fx-font-weight: bold; -fx-text-fill: #64748B;" />
+                            <TextArea fx:id="txtAreaCatatanMedis" wrapText="true" editable="false" VBox.vgrow="ALWAYS"
+                                     style="-fx-control-inner-background: #F8FAFC; -fx-font-size: 10; -fx-text-fill: #475569;" />
+                        </VBox>
+                    </VBox>
+                </VBox>
+            </HBox>
+        </VBox>
+    </HBox>
+</VBox>

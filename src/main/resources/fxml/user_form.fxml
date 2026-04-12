@@ -1,0 +1,91 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.text.*?>
+<?import javafx.geometry.Insets?>
+
+<!-- ✅ User Form Dialog - Input data user baru -->
+<VBox spacing="20" style="-fx-background-color: #F8FAFC; -fx-padding: 20;"
+      xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="com.healthy.healthy.controller.UserFormController">
+    
+    <!-- ========== HEADER ========== -->
+    <VBox spacing="5">
+        <Text text="Tambah User Baru" style="-fx-font-size: 24; -fx-font-weight: bold; -fx-fill: #1E293B;" />
+        <Text text="Isi formulir di bawah untuk membuat akun user baru" style="-fx-font-size: 13; -fx-fill: #64748B;" />
+    </VBox>
+    
+    <!-- ========== FORM CONTENT ========== -->
+    <ScrollPane fitToWidth="true" style="-fx-background: transparent; -fx-border-width: 0;">
+        <VBox spacing="15" style="-fx-padding: 0;">
+            
+            <!-- ✅ Nama Lengkap -->
+            <VBox spacing="5">
+                <Label text="👤 Nama Lengkap" style="-fx-font-size: 12; -fx-font-weight: bold; -fx-text-fill: #1E293B;" />
+                <TextField fx:id="tfFullName" 
+                           promptText="Contoh: Dr. Ahmad Wijaya"
+                           style="-fx-font-size: 12; -fx-padding: 10; -fx-border-color: #E2E8F0; -fx-border-width: 1; -fx-border-radius: 5;" />
+                <Text text="Masukkan nama lengkap user" style="-fx-font-size: 10; -fx-fill: #94A3B8;" />
+            </VBox>
+            
+            <!-- ✅ Username -->
+            <VBox spacing="5">
+                <Label text="🔑 Username" style="-fx-font-size: 12; -fx-font-weight: bold; -fx-text-fill: #1E293B;" />
+                <TextField fx:id="tfUsername" 
+                           promptText="Contoh: ahmad.wijaya"
+                           style="-fx-font-size: 12; -fx-padding: 10; -fx-border-color: #E2E8F0; -fx-border-width: 1; -fx-border-radius: 5;" />
+                <Text text="Username harus unik dan tidak boleh kosong" style="-fx-font-size: 10; -fx-fill: #94A3B8;" />
+            </VBox>
+            
+            <!-- ✅ Nomor Telepon -->
+            <VBox spacing="5">
+                <Label text="📞 Nomor Telepon" style="-fx-font-size: 12; -fx-font-weight: bold; -fx-text-fill: #1E293B;" />
+                <TextField fx:id="tfPhoneNumber" 
+                           promptText="Contoh: 08123456789"
+                           style="-fx-font-size: 12; -fx-padding: 10; -fx-border-color: #E2E8F0; -fx-border-width: 1; -fx-border-radius: 5;" />
+                <Text text="(Opsional) Nomor telepon user" style="-fx-font-size: 10; -fx-fill: #94A3B8;" />
+            </VBox>
+            
+            <!-- ✅ Password -->
+            <VBox spacing="5">
+                <Label text="🔒 Password" style="-fx-font-size: 12; -fx-font-weight: bold; -fx-text-fill: #1E293B;" />
+                <PasswordField fx:id="pfPassword" 
+                              promptText="Minimal 3 karakter"
+                              style="-fx-font-size: 12; -fx-padding: 10; -fx-border-color: #E2E8F0; -fx-border-width: 1; -fx-border-radius: 5;" />
+                <Text text="Password minimal 3 karakter (PENTING: Perlu di-encrypt untuk production!)" style="-fx-font-size: 10; -fx-fill: #EF4444;" />
+            </VBox>
+            
+            <!-- ✅ Konfirmasi Password -->
+            <VBox spacing="5">
+                <Label text="🔒 Konfirmasi Password" style="-fx-font-size: 12; -fx-font-weight: bold; -fx-text-fill: #1E293B;" />
+                <PasswordField fx:id="pfPasswordConfirm" 
+                              promptText="Ulangi password di atas"
+                              style="-fx-font-size: 12; -fx-padding: 10; -fx-border-color: #E2E8F0; -fx-border-width: 1; -fx-border-radius: 5;" />
+                <Text text="Pastikan password sama dengan yang di atas" style="-fx-font-size: 10; -fx-fill: #94A3B8;" />
+            </VBox>
+            
+            <!-- ✅ Role Selection -->
+            <VBox spacing="5">
+                <Label text="👨‍💼 Role / Peran" style="-fx-font-size: 12; -fx-font-weight: bold; -fx-text-fill: #1E293B;" />
+                <ComboBox fx:id="cbRole" 
+                         style="-fx-font-size: 12; -fx-padding: 10; -fx-border-color: #E2E8F0; -fx-border-width: 1; -fx-border-radius: 5; -fx-min-width: 400;" />
+                <Text text="Pilih peran user: ADMIN (Administrator), DOCTOR (Dokter), atau PATIENT (Pasien)" style="-fx-font-size: 10; -fx-fill: #94A3B8; -fx-wrap-text: true;" />
+            </VBox>
+            
+            <!-- ========== SPACING ========== -->
+            <Region VBox.vgrow="ALWAYS" />
+        </VBox>
+    </ScrollPane>
+    
+    <!-- ========== BUTTONS ========== -->
+    <HBox spacing="10" alignment="CENTER_RIGHT">
+        <!-- Cancel Button -->
+        <Button fx:id="btnCancel" text="❌ Batal" 
+               style="-fx-font-size: 12; -fx-padding: 10 20; -fx-background-color: #F3F4F6; -fx-text-fill: #1F2937; -fx-border-radius: 5; -fx-cursor: hand;" />
+        
+        <!-- Save Button -->
+        <Button fx:id="btnSave" text="💾 Simpan" 
+               style="-fx-font-size: 12; -fx-padding: 10 20; -fx-background-color: #10B981; -fx-text-fill: white; -fx-border-radius: 5; -fx-font-weight: bold; -fx-cursor: hand;" />
+    </HBox>
+    
+</VBox>

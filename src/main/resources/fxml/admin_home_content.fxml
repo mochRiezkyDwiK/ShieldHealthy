@@ -4,80 +4,135 @@
 <?import javafx.scene.text.*?>
 <?import javafx.geometry.Insets?>
 
-<!-- Admin Home Content - Statistics & Overview -->
-<VBox spacing="20" VBox.vgrow="ALWAYS"
+<!-- ✅ Admin Home Content - Database Synchronized Statistics & Overview -->
+<VBox spacing="20" VBox.vgrow="ALWAYS" style="-fx-background-color: #F8FAFC;"
       xmlns:fx="http://javafx.com/fxml/1">
     
-    <!-- Welcome Section -->
-    <VBox spacing="10" style="-fx-background-color: WHITE; -fx-border-radius: 8; -fx-border-color: #E2E8F0; -fx-padding: 20;">
-        <Label text="📊 Dashboard Overview" style="-fx-font-size: 18; -fx-font-weight: bold; -fx-text-fill: #1E293B;" />
-        <Label text="Lihat ringkasan statistik sistem dan aktivitas terbaru" style="-fx-text-fill: #64748B;" />
+    <!-- ========== HEADER SECTION ========== -->
+    <VBox spacing="5">
+        <Text text="Dashboard Statistik" style="-fx-font-size: 28; -fx-font-weight: bold; -fx-fill: #1E293B;" />
+        <Text text="Pantau statistik real-time sistem SHIELD HEALTH dari database MySQL" style="-fx-font-size: 13; -fx-fill: #64748B;" />
     </VBox>
     
-    <!-- Statistics Cards Row 1 -->
+    <!-- ========== STATISTICS CARDS ROW 1 ========== -->
     <HBox spacing="20">
-        <!-- Total Users Card -->
-        <VBox spacing="8" style="-fx-background-color: #E0F2FE; -fx-border-radius: 8; -fx-padding: 20; -fx-border-color: #0369A1;" HBox.hgrow="ALWAYS">
-            <Label text="👥 Total User" style="-fx-text-fill: #0369A1; -fx-font-size: 12; -fx-font-weight: bold;" />
-            <Label text="1,245" style="-fx-text-fill: #0369A1; -fx-font-size: 32; -fx-font-weight: bold;" />
-            <Label text="↑ 12% dari bulan lalu" style="-fx-text-fill: #0369A1; -fx-font-size: 10;" />
+        
+        <!-- ✅ CARD 1: Total Users (Database Query) -->
+        <VBox spacing="10" style="-fx-background-color: white; -fx-border-color: #E2E8F0; -fx-border-width: 1; -fx-background-radius: 8; -fx-border-radius: 8;" 
+              HBox.hgrow="ALWAYS">
+            <padding><Insets top="20" right="20" bottom="20" left="20"/></padding>
+            
+            <Text text="👥" style="-fx-font-size: 32;" />
+            <Text text="Total Users" style="-fx-font-size: 13; -fx-fill: #64748B; -fx-font-weight: bold;" />
+            <Label fx:id="lblTotalUser" text="0" style="-fx-font-size: 32; -fx-text-fill: #3B82F6; -fx-font-weight: bold;" />
+            <Text text="Semua pengguna terdaftar di sistem" style="-fx-font-size: 11; -fx-fill: #94A3B8;" />
         </VBox>
         
-        <!-- Total Appointments Card -->
-        <VBox spacing="8" style="-fx-background-color: #F0FDF4; -fx-border-radius: 8; -fx-padding: 20; -fx-border-color: #15803D;" HBox.hgrow="ALWAYS">
-            <Label text="📅 Total Appointment" style="-fx-text-fill: #15803D; -fx-font-size: 12; -fx-font-weight: bold;" />
-            <Label text="892" style="-fx-text-fill: #15803D; -fx-font-size: 32; -fx-font-weight: bold;" />
-            <Label text="↑ 8% dari bulan lalu" style="-fx-text-fill: #15803D; -fx-font-size: 10;" />
+        <!-- ✅ CARD 2: Total Appointments (Database Query) -->
+        <VBox spacing="10" style="-fx-background-color: white; -fx-border-color: #E2E8F0; -fx-border-width: 1; -fx-background-radius: 8; -fx-border-radius: 8;" 
+              HBox.hgrow="ALWAYS">
+            <padding><Insets top="20" right="20" bottom="20" left="20"/></padding>
+            
+            <Text text="📅" style="-fx-font-size: 32;" />
+            <Text text="Total Janji Temu" style="-fx-font-size: 13; -fx-fill: #64748B; -fx-font-weight: bold;" />
+            <Label fx:id="lblTotalAppointment" text="0" style="-fx-font-size: 32; -fx-text-fill: #8B5CF6; -fx-font-weight: bold;" />
+            <Text text="Seluruh janji temu dalam sistem" style="-fx-font-size: 11; -fx-fill: #94A3B8;" />
         </VBox>
         
-        <!-- Total Revenue Card -->
-        <VBox spacing="8" style="-fx-background-color: #FEF3C7; -fx-border-radius: 8; -fx-padding: 20; -fx-border-color: #92400E;" HBox.hgrow="ALWAYS">
-            <Label text="💳 Total Revenue" style="-fx-text-fill: #92400E; -fx-font-size: 12; -fx-font-weight: bold;" />
-            <Label text="Rp 245.5M" style="-fx-text-fill: #92400E; -fx-font-size: 32; -fx-font-weight: bold;" />
-            <Label text="↑ 15% dari bulan lalu" style="-fx-text-fill: #92400E; -fx-font-size: 10;" />
+        <!-- ✅ CARD 3: Pending Appointments (Database Query) -->
+        <VBox spacing="10" style="-fx-background-color: white; -fx-border-color: #E2E8F0; -fx-border-width: 1; -fx-background-radius: 8; -fx-border-radius: 8;" 
+              HBox.hgrow="ALWAYS">
+            <padding><Insets top="20" right="20" bottom="20" left="20"/></padding>
+            
+            <Text text="⏳" style="-fx-font-size: 32;" />
+            <Text text="Pending Confirmation" style="-fx-font-size: 13; -fx-fill: #64748B; -fx-font-weight: bold;" />
+            <Label fx:id="lblPendingAppt" text="0" style="-fx-font-size: 32; -fx-text-fill: #F59E0B; -fx-font-weight: bold;" />
+            <Text text="Menunggu konfirmasi dokter (PENDING)" style="-fx-font-size: 11; -fx-fill: #94A3B8;" />
+        </VBox>
+        
+        <!-- ✅ CARD 4: Total Revenue (Database Query - sum of PAID appointments) -->
+        <VBox spacing="10" style="-fx-background-color: white; -fx-border-color: #E2E8F0; -fx-border-width: 1; -fx-background-radius: 8; -fx-border-radius: 8;" 
+              HBox.hgrow="ALWAYS">
+            <padding><Insets top="20" right="20" bottom="20" left="20"/></padding>
+            
+            <Text text="💰" style="-fx-font-size: 32;" />
+            <Text text="Total Revenue" style="-fx-font-size: 13; -fx-fill: #64748B; -fx-font-weight: bold;" />
+            <Label fx:id="lblRevenue" text="Rp 0" style="-fx-font-size: 24; -fx-text-fill: #10B981; -fx-font-weight: bold;" />
+            <Text text="Dari janji temu yang sudah dibayar (PAID)" style="-fx-font-size: 11; -fx-fill: #94A3B8;" />
         </VBox>
     </HBox>
     
-    <!-- Statistics Cards Row 2 -->
-    <HBox spacing="20">
-        <!-- Active Doctors -->
-        <VBox spacing="8" style="-fx-background-color: #F3E8FF; -fx-border-radius: 8; -fx-padding: 20; -fx-border-color: #7C3AED;" HBox.hgrow="ALWAYS">
-            <Label text="🏥 Dokter Aktif" style="-fx-text-fill: #7C3AED; -fx-font-size: 12; -fx-font-weight: bold;" />
-            <Label text="156" style="-fx-text-fill: #7C3AED; -fx-font-size: 32; -fx-font-weight: bold;" />
-            <Label text="Siap melayani" style="-fx-text-fill: #7C3AED; -fx-font-size: 10;" />
+    <!-- ========== INFO SECTION ========== -->
+    <HBox spacing="20" HBox.hgrow="ALWAYS" VBox.vgrow="ALWAYS">
+        
+        <!-- ✅ SYSTEM INFO -->
+        <VBox spacing="15" minWidth="400" style="-fx-background-color: white; -fx-border-color: #E2E8F0; -fx-border-width: 1; -fx-background-radius: 8; -fx-border-radius: 8;" 
+              HBox.hgrow="ALWAYS" VBox.vgrow="ALWAYS">
+            <padding><Insets top="20" right="20" bottom="20" left="20"/></padding>
+            
+            <Text text="📋 Informasi Sistem" style="-fx-font-size: 16; -fx-font-weight: bold; -fx-fill: #1E293B;" />
+            <Separator />
+            
+            <!-- ✅ Time Display dengan Clock Timeline -->
+            <HBox spacing="10" alignment="CENTER_LEFT">
+                <Text text="🕐 Waktu Real-time:" style="-fx-font-size: 12; -fx-fill: #64748B;" />
+                <Label fx:id="lblTime" text="00:00:00 | 12/04/2026" style="-fx-font-size: 12; -fx-text-fill: #1E293B; -fx-font-weight: bold;" />
+            </HBox>
+            
+            <!-- System Status -->
+            <HBox spacing="10" alignment="CENTER_LEFT">
+                <Text text="🟢 Status Sistem:" style="-fx-font-size: 12; -fx-fill: #64748B;" />
+                <Text text="Online" style="-fx-font-size: 12; -fx-text-fill: #10B981; -fx-font-weight: bold;" />
+            </HBox>
+            
+            <!-- Database Status -->
+            <HBox spacing="10" alignment="CENTER_LEFT">
+                <Text text="🗄️ Database:" style="-fx-font-size: 12; -fx-fill: #64748B;" />
+                <Text text="Connected (MySQL)" style="-fx-font-size: 12; -fx-text-fill: #10B981; -fx-font-weight: bold;" />
+            </HBox>
+            
+            <!-- Java Version -->
+            <HBox spacing="10" alignment="CENTER_LEFT">
+                <Text text="☕ Java Version:" style="-fx-font-size: 12; -fx-fill: #64748B;" />
+                <Text text="Java 17 + Spring Boot" style="-fx-font-size: 12; -fx-text-fill: #3B82F6; -fx-font-weight: bold;" />
+            </HBox>
+            
+            <Separator />
+            
+            <Text text="✨ Fitur Data Synchronization" style="-fx-font-size: 13; -fx-font-weight: bold; -fx-fill: #1E293B;" />
+            <Text text="✅ Constructor Injection: UserRepository &amp; AppointmentRepository" style="-fx-font-size: 11; -fx-fill: #10B981;" />
+            <Text text="✅ Real-time Database Queries dalam initialize()" style="-fx-font-size: 11; -fx-fill: #10B981;" />
+            <Text text="✅ Clock Timeline untuk Update Waktu Setiap Detik" style="-fx-font-size: 11; -fx-fill: #10B981;" />
+            <Text text="✅ Dynamic Content Loading dengan loadView()" style="-fx-font-size: 11; -fx-fill: #10B981;" />
+            
+            <Region VBox.vgrow="ALWAYS" />
         </VBox>
         
-        <!-- Pending Appointments -->
-        <VBox spacing="8" style="-fx-background-color: #FEE2E2; -fx-border-radius: 8; -fx-padding: 20; -fx-border-color: #DC2626;" HBox.hgrow="ALWAYS">
-            <Label text="⏳ Appointment Pending" style="-fx-text-fill: #DC2626; -fx-font-size: 12; -fx-font-weight: bold;" />
-            <Label text="43" style="-fx-text-fill: #DC2626; -fx-font-size: 32; -fx-font-weight: bold;" />
-            <Label text="Menunggu konfirmasi" style="-fx-text-fill: #DC2626; -fx-font-size: 10;" />
-        </VBox>
-        
-        <!-- System Health -->
-        <VBox spacing="8" style="-fx-background-color: #ECFDF5; -fx-border-radius: 8; -fx-padding: 20; -fx-border-color: #059669;" HBox.hgrow="ALWAYS">
-            <Label text="⚡ System Health" style="-fx-text-fill: #059669; -fx-font-size: 12; -fx-font-weight: bold;" />
-            <Label text="99.8%" style="-fx-text-fill: #059669; -fx-font-size: 32; -fx-font-weight: bold;" />
-            <Label text="Uptime tinggi" style="-fx-text-fill: #059669; -fx-font-size: 10;" />
+        <!-- ✅ DOKUMENTASI & PANDUAN -->
+        <VBox spacing="15" minWidth="400" style="-fx-background-color: white; -fx-border-color: #E2E8F0; -fx-border-width: 1; -fx-background-radius: 8; -fx-border-radius: 8;" 
+              HBox.hgrow="ALWAYS" VBox.vgrow="ALWAYS">
+            <padding><Insets top="20" right="20" bottom="20" left="20"/></padding>
+            
+            <Text text="📚 Dokumentasi Teknis" style="-fx-font-size: 16; -fx-font-weight: bold; -fx-fill: #1E293B;" />
+            <Separator />
+            
+            <Text text="📌 AdminDashboardController.java" style="-fx-font-size: 12; -fx-font-weight: bold; -fx-fill: #1E293B;" />
+            <Text text="• Constructor: (UserRepository, AppointmentRepository)" style="-fx-font-size: 11; -fx-fill: #64748B;" />
+            <Text text="• initialize(): Platform.runLater() untuk UI setup" style="-fx-font-size: 11; -fx-fill: #64748B;" />
+            <Text text="• loadStatistics(): Query DB untuk statistik" style="-fx-font-size: 11; -fx-fill: #64748B;" />
+            <Text text="• startClock(): Timeline update lblTime setiap 1s" style="-fx-font-size: 11; -fx-fill: #64748B;" />
+            <Text text="• loadView(fxmlPath): Dynamic content loading" style="-fx-font-size: 11; -fx-fill: #64748B;" />
+            
+            <Separator style="-fx-border-color: #E2E8F0;" />
+            
+            <Text text="📝 Database Queries:" style="-fx-font-size: 12; -fx-font-weight: bold; -fx-fill: #1E293B;" />
+            <Text text="• userRepository.count() → Total Users" style="-fx-font-size: 11; -fx-fill: #64748B;" />
+            <Text text="• appointmentRepository.count() → Total Appointments" style="-fx-font-size: 11; -fx-fill: #64748B;" />
+            <Text text="• countByStatus(PENDING) → Pending Appointments" style="-fx-font-size: 11; -fx-fill: #64748B;" />
+            <Text text="• getTotalRevenueFromPaidAppointments() → Total Revenue" style="-fx-font-size: 11; -fx-fill: #64748B;" />
+            
+            <Region VBox.vgrow="ALWAYS" />
         </VBox>
     </HBox>
-    
-    <!-- Recent Activity Section -->
-    <VBox spacing="10" style="-fx-background-color: WHITE; -fx-border-radius: 8; -fx-border-color: #E2E8F0; -fx-padding: 20;" VBox.vgrow="ALWAYS">
-        <Label text="📝 Aktivitas Terbaru" style="-fx-font-size: 14; -fx-font-weight: bold; -fx-text-fill: #1E293B;" />
-        
-        <TableView prefHeight="200" VBox.vgrow="ALWAYS">
-            <columns>
-                <TableColumn text="Waktu" prefWidth="100" />
-                <TableColumn text="User" prefWidth="150" />
-                <TableColumn text="Aktivitas" prefWidth="250" />
-                <TableColumn text="Status" prefWidth="100" />
-            </columns>
-            <items>
-                <!-- Sample data - dapat diganti dengan data real dari database -->
-            </items>
-        </TableView>
-    </VBox>
-    
-    <Region VBox.vgrow="ALWAYS" />
+
 </VBox>

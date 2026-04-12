@@ -14,7 +14,7 @@
         <HBox spacing="20" alignment="CENTER_LEFT">
             <Label text="📅 Manajemen Booking" style="-fx-font-size: 20; -fx-font-weight: bold; -fx-text-fill: #1E293B;" />
             <Region HBox.hgrow="ALWAYS" />
-            <Button text="➕ Buat Booking Baru" style="-fx-font-size: 12; -fx-padding: 8 16;" />
+            <Button fx:id="btnCreateBooking" text="➕ Buat Booking Baru" onAction="#handleCreateBooking" style="-fx-font-size: 12; -fx-padding: 8 16; -fx-background-color: #3B82F6; -fx-text-fill: white; -fx-cursor: hand; -fx-font-weight: bold; -fx-border-radius: 4; -fx-background-radius: 4;" />
         </HBox>
         <Label text="Kelola jadwal appointment dan booking dokter untuk semua pasien" style="-fx-text-fill: #64748B;" />
     </VBox>

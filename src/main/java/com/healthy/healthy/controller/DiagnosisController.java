@@ -9,14 +9,20 @@ import javafx.beans.property.SimpleStringProperty;
 import javafx.fxml.FXML;
 import javafx.scene.control.*;
 import javafx.scene.control.cell.PropertyValueFactory;
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Component;
 
 import java.time.format.DateTimeFormatter;
 import java.util.List;
 
+/**
+ * ✅ DiagnosisController - Constructor Injection (recommended by SonarQube)
+ * Menampilkan riwayat diagnosa/konsultasi pasien yang sudah selesai (DONE)
+ */
 @Component
 public class DiagnosisController {
+    
+    // ============= Repository (Constructor Injection) =============
+    private final AppointmentRepository appointmentRepository;
     
     // ============= FXML Components =============
     @FXML private TableView<Appointment> tableDiagnosis;
@@ -26,11 +32,12 @@ public class DiagnosisController {
     @FXML private TableColumn<Appointment, String> colStatus;
     @FXML private Label lblStatus;
     
-    // ============= Repository =============
-    @Autowired
-    private AppointmentRepository appointmentRepository;
-    
     private static final DateTimeFormatter DATE_FORMAT = DateTimeFormatter.ofPattern("dd-MMM-yyyy HH:mm");
+    
+    // ============= Constructor Injection =============
+    public DiagnosisController(AppointmentRepository appointmentRepository) {
+        this.appointmentRepository = appointmentRepository;
+    }
     
     @FXML
     public void initialize() {
@@ -39,12 +46,15 @@ public class DiagnosisController {
             System.out.println("✓ DiagnosisController initialized and UI is ready");
             
             try {
-                // Pastikan tabel tidak null sebelum setup
-                if (tableDiagnosis != null) {
+                // ✅ Validasi semua komponen yang penting
+                if (tableDiagnosis != null && colTanggal != null && lblStatus != null) {
                     setupTableColumns();
                     loadDoneAppointments();
                 } else {
-                    System.err.println("⚠ TableView is NULL. Check fx:id in FXML!");
+                    System.err.println("⚠ Some FXML components are NULL. Check fx:id in FXML!");
+                    if (lblStatus != null) {
+                        lblStatus.setText("⚠ Error: UI components tidak lengkap");
+                    }
                 }
             } catch (Exception e) {
                 handleException("Error saat inisialisasi", e);
@@ -82,7 +92,8 @@ public class DiagnosisController {
         }
 
         try {
-            // Memanggil query yang sudah kita rapikan di AppointmentRepository sebelumnya
+            // ✅ Memanggil method convenience dari AppointmentRepository
+            // Method ini menggunakan findAppointmentsByStatus dengan status = DONE
             List<Appointment> doneAppointments = appointmentRepository.findDoneAppointmentsByPasien(currentUser);
             
             tableDiagnosis.getItems().clear();
